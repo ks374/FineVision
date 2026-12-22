@@ -1,14 +1,14 @@
 {
     "parameters": {
         "Subject ID": "Monkey_H18",
-        "Wait Time (s)": 4.0,
+        "Wait Time (s)": 3.0,
         "Fixation Acquire Time (ms)": 150,
-        "Fix Window Radius (pix)": 80,
+        "Fix Window Radius (pix)": 100,
         "Bar On After Fixation Start (ms)": 500,
         "Bar Motion Duration (s)": 1.0,
         "Bar Width for 4deg (deg)": "[0.04, 0.2]",
         "Bar Width for 20deg (deg)": "[0.2, 1]",
-        "Total Blocks": 24,
+        "Total Blocks": 2,
         "Fixation Diameter (deg)": 0.1,
         "Fixation X (deg)": -3.0,
         "Fixation Y (deg)": 6.0,
@@ -16,8 +16,8 @@
         "Viewing Distance (cm)": 65.0,
         "Subject Monitor Width (cm)": 54.0,
         "Subject Monitor Height (cm)": 30.0,
-        "Reward Length (s)": 0.6,
-        "ITI (s)": 4.0,
+        "Reward Length (s)": 0.5,
+        "ITI (s)": 2.5,
         "Timeout (s)": 2.5,
         "Random Seed (0=random)": 0
     }

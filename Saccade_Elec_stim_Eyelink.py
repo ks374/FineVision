@@ -806,9 +806,9 @@ def launch(args):
     try:
         tracker = create_tracker_runtime("eyelink", is_simulating=args.mouse,
             session_id="SaccadeElec_"+stamp, save_dir=str(out), screen_size=(1920,1080))
-        sub = visual.Window(screen=0 if args.mouse else 1, size=(1920,1080),
+        sub = visual.Window(screen=0, size=(1920,1080),
             fullscr=False, waitBlanking=True, color=background_color, units="pix", allowGUI=False)
-        ctl = visual.Window(screen=0, size=(800,450), fullscr=False, waitBlanking=False,
+        ctl = visual.Window(screen=1, size=(800,450), fullscr=False, waitBlanking=False,
             color=background_color, units="pix", title="Saccade electrical stimulation — N edit / Space pause / Esc stop")
         task = Task(tracker, sub, ctl)
         task.run()

@@ -4,6 +4,7 @@ const int pumpEnablePin = 6;   // 开关引脚 (假设 LOW 打开，HIGH 关闭)
 const int pumpDirPin = 7;      // 方向引脚
 const int pumptap = 12;        // 脚踏开关输入引脚
 const int buzzerPin = 3 ;      // 无源蜂鸣器
+const int ledPin = 4;          // LED 使用 D4
 
 //电脑提示音参数
 const unsigned int buzzerFrequency = 500; //电脑音频Hz
@@ -53,6 +54,10 @@ void setup() {
   pinMode(buzzerPin,OUTPUT);
   noTone(buzzerPin);     //确保启动时不响
   digitalWrite(buzzerPin, LOW);
+
+  //初始化LED
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW);  // 初始灭灯
 }
 
 void startBuzzerSequence() {
@@ -61,6 +66,7 @@ void startBuzzerSequence() {
   buzzerCurrentCount = 1;
 
   tone(buzzerPin, buzzerFrequency);
+  digitalWrite(ledPin, HIGH);  // 蜂鸣器第一声响时亮灯
   buzzerPhaseEndTime = millis() + buzzerOnTime;
 }
 
@@ -74,6 +80,7 @@ void updateBuzzerSequence() {
     // 当前这一声结束
     noTone(buzzerPin);
     digitalWrite(buzzerPin, LOW); // 明确拉低，保证静音
+    digitalWrite(ledPin, LOW);    // 每声结束时灭灯
     buzzerIsOn = false;
 
     if (buzzerCurrentCount >= buzzerBeepCount) {
@@ -85,6 +92,7 @@ void updateBuzzerSequence() {
     // 静音间隔结束，开始下一声
     buzzerCurrentCount++;
     tone(buzzerPin, buzzerFrequency);
+    digitalWrite(ledPin, HIGH);  // 下一声响时亮灯
     buzzerIsOn = true;
     buzzerPhaseEndTime = millis() + buzzerOnTime;
   }

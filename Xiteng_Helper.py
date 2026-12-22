@@ -13,14 +13,18 @@ class PumpControllerApp:
     MILLIKEY_USB_PID = 0x048A
     MILLIKEY_BAUDRATE = 128000
     EXTERNAL_BUTTON_DEBOUNCE_S = 0.75
+    MAX_PUMP_MS = 65535
+    MAX_INTERVAL_MS = 2147483647
 
     def __init__(self, root):
         self.root = root
         self.root.title("水泵快捷控制面板")
-        self.root.geometry("350x440")
+        self.root.minsize(410, 0)
         self.root.resizable(False, False)
         
         self.serial_port = None
+        self._repeat_job = None
+        self._pump_until = 0.0
         self.default_speed = 255  # 默认全速 5V
         self._sound_lock = threading.Lock()
         self._external_button_last_reward_time = float("-inf")
@@ -34,22 +38,22 @@ class PumpControllerApp:
         self._refresh_ports()
         self._init_external_button_listener()
         
-        self.root.after(300, self.auto_connect_com3)
+        self.root.after(300, self.auto_connect_arduino)
         self.root.after(20, self._poll_serial)
         self.root.after(20, self._dispatch_millikey_reward)
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
     
-    def auto_connect_com3(self):
-        """启动时自动连接 COM3"""
+    def auto_connect_arduino(self):
+        """启动时自动连接 COM4"""
         try:
-            port = "COM3"
-            self.serial_port = serial.Serial(port, 115200, timeout=1)
+            port = "COM4"
+            self.serial_port = serial.Serial(port, 115200, timeout=1, write_timeout=0.5)
             self.serial_port.reset_input_buffer()
             self.port_var.set(port)
             self.btn_connect.config(text="断开")
             self.lbl_status.config(text=f"状态: 已自动连接到 {port}", fg="green")
         except:
-            self.lbl_status.config(text=f"状态: COM3 连接失败", fg="red")
+            self.lbl_status.config(text=f"状态: COM4 连接失败", fg="red")
 
     def _build_ui(self):
         # ================= 连接区域 =================
@@ -70,49 +74,114 @@ class PumpControllerApp:
         frame_ctrl = tk.LabelFrame(self.root, text="快捷控制", padx=10, pady=10)
         frame_ctrl.pack(fill="both", expand=True, padx=10, pady=5)
         
-        # 1. 正转 2s
-        btn_fwd_2s = tk.Button(frame_ctrl, text="💧 正转 2s (快速给水)", font=("Arial", 12),
-                               command=lambda: self.send_pump_cmd(128, 2000), bg="#e0f7fa", height=2)
-        btn_fwd_2s.pack(fill="x", pady=5)
+        self.single_ms = tk.StringVar(value="500")
+        self.quick_ms = tk.StringVar(value="2000")
+        self.large_ms = tk.StringVar(value="50000")
+        self.interval_ms = tk.StringVar(value="5000")
+        self._pump_controls = []
 
-        # 2. 正转 50s
-        btn_fwd_10s = tk.Button(frame_ctrl, text="🌊 正转 50s (大量给水)", font=("Arial", 12),
-                                command=lambda: self.send_pump_cmd(128, 50000), bg="#b2ebf2", height=2)
-        btn_fwd_10s.pack(fill="x", pady=5)
+        for label, color, variable, command in (
+            ("单次给水", "#c8e6c9", self.single_ms, self.trigger_single_reward),
+            ("快速给水", "#e0f7fa", self.quick_ms,
+             lambda: self._trigger_reward("快速给水", self.quick_ms)),
+            ("大量给水", "#b2ebf2", self.large_ms,
+             lambda: self._trigger_reward("大量给水", self.large_ms)),
+        ):
+            row = tk.Frame(frame_ctrl)
+            row.pack(fill="x", pady=4)
+            button = tk.Button(row, text=label, command=command, bg=color, height=2)
+            button.pack(side="left", fill="x", expand=True, padx=(0, 8))
+            self._pump_controls.append(button)
+            self._pack_ms_entry(row, variable)
 
-        # 3. 反转 60s
-        btn_rev_20s = tk.Button(frame_ctrl, text="🔄 反转 60s (排空管路)", font=("Arial", 12),
-                                command=lambda: self.send_pump_cmd(129, 60000), bg="#fff9c4", height=2)
-        btn_rev_20s.pack(fill="x", pady=5)
+        drain = tk.Button(frame_ctrl, text="反转 60 秒（排空管路）",
+                          command=lambda: self.send_pump_cmd(129, 60000),
+                          bg="#fff9c4", height=2)
+        drain.pack(fill="x", pady=4)
+        self._pump_controls.append(drain)
 
-        # 4. 紧急停止
-        btn_stop = tk.Button(frame_ctrl, text="🛑 紧急停止", font=("Arial", 12, "bold"), fg="white",
-                             command=self.send_stop_cmd, bg="#ef5350", height=2)
-        btn_stop.pack(fill="x", pady=(15, 5))
+        repeat_row = tk.Frame(frame_ctrl)
+        repeat_row.pack(fill="x", pady=(10, 4))
+        self.btn_repeat = tk.Button(repeat_row, text="开始定时给水",
+                                    command=self._toggle_repeat, bg="#b3e5fc", height=2)
+        self.btn_repeat.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        tk.Label(repeat_row, text="间隔").pack(side="left", padx=(0, 4))
+        self._pack_ms_entry(repeat_row, self.interval_ms)
 
-        btn_single_reward = tk.Button(
-            frame_ctrl,
-            text="💧 单次给水 0.5s + 声音",
-            font=("Arial", 12, "bold"),
-            command=self.trigger_single_reward,
-            bg="#c8e6c9",
-            height=2,
-        )
-        btn_single_reward.pack(fill="x", pady=(5, 0))
+        tk.Button(frame_ctrl, text="紧急停止", font=("Arial", 12, "bold"),
+                  fg="white", command=self.send_stop_cmd, bg="#ef5350",
+                  height=2).pack(fill="x", pady=(8, 4))
 
         self.external_button_enabled = tk.BooleanVar(value=True)
-        chk_external_button = tk.Checkbutton(
+        tk.Checkbutton(
             frame_ctrl,
-            text="后台监听 MilliKey 第一个按钮（给水 0.5s + 声音）",
+            text="监听 MilliKey 第一个按钮（共用单次给水时长）",
             variable=self.external_button_enabled,
             command=self._set_external_button_enabled,
             anchor="w",
-        )
-        chk_external_button.pack(fill="x", pady=(6, 0))
+        ).pack(fill="x", pady=(6, 0))
 
         # 状态栏
         self.lbl_status = tk.Label(self.root, text="状态: 未连接", fg="red")
         self.lbl_status.pack(side="bottom", pady=5)
+
+    def _pack_ms_entry(self, row, variable):
+        entry = tk.Entry(row, textvariable=variable, width=10, justify="right")
+        entry.pack(side="left")
+        self._pump_controls.append(entry)
+        tk.Label(row, text="ms").pack(side="left", padx=(4, 0))
+
+    def _read_ms(self, variable, label, maximum):
+        try:
+            value = int(variable.get())
+        except ValueError:
+            value = 0
+        if not 1 <= value <= maximum:
+            message = f"{label}须为 1–{maximum} ms 的整数"
+            self.lbl_status.config(text=message, fg="red")
+            return None
+        return value
+
+    def _toggle_repeat(self):
+        if self._repeat_job is not None:
+            self.send_stop_cmd()
+            return
+
+        duration = self._read_ms(self.single_ms, "单次给水时长", self.MAX_PUMP_MS)
+        if duration is None:
+            return
+        interval = self._read_ms(self.interval_ms, "定时间隔", self.MAX_INTERVAL_MS)
+        if interval is None:
+            return
+        if interval <= duration:
+            self.lbl_status.config(text="定时间隔须大于单次给水时长", fg="red")
+            return
+        if time.monotonic() < self._pump_until:
+            self.lbl_status.config(text="请等本次水泵操作结束，再开始定时给水", fg="red")
+            return
+        self._repeat_reward(duration, interval)
+
+    def _repeat_reward(self, duration, interval):
+        self._repeat_job = None
+        if not self.send_pump_cmd(128, duration, show_dialog=False):
+            self._cancel_repeat()
+            return
+
+        self._repeat_job = self.root.after(interval, self._repeat_reward, duration, interval)
+        self.btn_repeat.config(text="停止定时给水")
+        for control in self._pump_controls:
+            control.config(state="disabled")
+        self.lbl_status.config(
+            text=f"定时给水中｜每隔 {interval} ms 给水 {duration} ms", fg="green"
+        )
+
+    def _cancel_repeat(self):
+        if self._repeat_job is not None:
+            self.root.after_cancel(self._repeat_job)
+            self._repeat_job = None
+        self.btn_repeat.config(text="开始定时给水")
+        for control in self._pump_controls:
+            control.config(state="normal")
 
     def _refresh_ports(self):
         """刷新可用串口列表"""
@@ -131,8 +200,11 @@ class PumpControllerApp:
     def _toggle_connection(self):
         """连接或断开串口"""
         if self.serial_port and self.serial_port.is_open:
-            # 执行断开
+            # 断开前停止定时给水并关闭当前脉冲。
+            if self._repeat_job is not None:
+                self.send_stop_cmd()
             self.serial_port.close()
+            self._pump_until = 0.0
             self.btn_connect.config(text="连接")
             self.lbl_status.config(text="状态: 已断开", fg="red")
         else:
@@ -142,7 +214,7 @@ class PumpControllerApp:
                 messagebox.showwarning("警告", "请选择有效的 COM 端口！")
                 return
             try:
-                self.serial_port = serial.Serial(port, 115200, timeout=1)
+                self.serial_port = serial.Serial(port, 115200, timeout=1, write_timeout=0.5)
                 self.serial_port.reset_input_buffer()
                 self.btn_connect.config(text="断开")
                 self.lbl_status.config(text=f"状态: 已连接到 {port}", fg="green")
@@ -159,6 +231,8 @@ class PumpControllerApp:
                         self.lbl_status.config(text="状态: 已收到脚踏信号，正在播放提示音", fg="green")
                         # self._start_pedal_sound()   #以关闭电脑端声音
         except (serial.SerialException, OSError) as error:
+            if self._repeat_job is not None:
+                self._cancel_repeat()
             self.lbl_status.config(text=f"状态: 串口读取失败: {error}", fg="red")
         finally:
             self.root.after(10, self._poll_serial)
@@ -198,7 +272,8 @@ class PumpControllerApp:
         """在 Tk 主线程执行串口给水和界面更新。"""
         if self._millikey_reward_pending:
             self._millikey_reward_pending = False
-            self._handle_external_button_press()
+            if self._external_button_active and self._repeat_job is None:
+                self._handle_external_button_press()
         self.root.after(10, self._dispatch_millikey_reward)
 
     def _connect_millikey(self):
@@ -251,6 +326,8 @@ class PumpControllerApp:
         self.trigger_single_reward(source="MilliKey 按钮 1")
 
     def _on_close(self):
+        if self._repeat_job is not None:
+            self.send_stop_cmd()
         self._millikey_stop_event.set()
         self._close_millikey_serial()
         if self.serial_port and self.serial_port.is_open:
@@ -279,47 +356,57 @@ class PumpControllerApp:
         finally:
             self._sound_lock.release()
 
-    def trigger_single_reward(self, source="界面按钮"):
-        """模拟踩下一次脚踏：给水 500 ms，并播放一次奖励提示音。"""
-        if self.send_pump_cmd(128, 500):
-            self.lbl_status.config(
-                text=f"状态: {source}触发给水 0.5s，并播放提示音",
-                fg="green",
-            )
-            # self._start_pedal_sound()    #以关闭电脑端声音
+    def trigger_single_reward(self, source="单次给水"):
+        self._trigger_reward(source, self.single_ms)
 
-    def send_pump_cmd(self, cmd_type, duration_ms):
-        """发送水泵时长控制指令"""
+    def _trigger_reward(self, source, variable):
+        if self._repeat_job is not None:
+            return
+        duration = self._read_ms(variable, "给水时长", self.MAX_PUMP_MS)
+        if duration is not None and self.send_pump_cmd(128, duration):
+            self.lbl_status.config(text=f"{source}｜已发送 {duration} ms 给水指令", fg="green")
+
+    def send_pump_cmd(self, cmd_type, duration_ms, *, show_dialog=True):
+        """发送一个由 Arduino 自行计时结束的水泵脉冲。"""
         if not self.serial_port or not self.serial_port.is_open:
-            messagebox.showwarning("未连接", "请先连接 Arduino 串口！")
+            if show_dialog:
+                messagebox.showwarning("未连接", "请先连接 Arduino 串口！")
+            else:
+                self.lbl_status.config(text="定时给水已停止｜Arduino 未连接", fg="red")
             return False
 
-        # 按照 Arduino 代码逻辑拆解为 High Byte 和 Low Byte
-        high_byte = (duration_ms >> 8) & 0xFF
-        low_byte = duration_ms & 0xFF
-        speed = self.default_speed
-
+        payload = bytes([cmd_type]) + duration_ms.to_bytes(2, "big") + bytes([self.default_speed])
         try:
-            # 将 4 个字节打包发送
-            payload = bytes([cmd_type, high_byte, low_byte, speed])
-            self.serial_port.write(payload)
-            
-            action = "正转" if cmd_type == 128 else "反转"
-            print(f"发送成功: {action} {duration_ms}ms, 速度 {speed}")
-            return True
-        except Exception as e:
-            messagebox.showerror("发送错误", f"指令发送失败: {e}")
+            if self.serial_port.write(payload) != len(payload):
+                raise serial.SerialTimeoutException("串口写入不完整")
+        except (serial.SerialException, OSError) as error:
+            if show_dialog:
+                messagebox.showerror("发送错误", f"指令发送失败：{error}")
+            else:
+                self.lbl_status.config(text=f"定时给水已停止｜发送失败：{error}", fg="red")
             return False
+
+        self._pump_until = time.monotonic() + duration_ms / 1000
+        action = "正转" if cmd_type == 128 else "反转"
+        self.lbl_status.config(text=f"已发送 {action} {duration_ms} ms 指令", fg="green")
+        return True
 
     def send_stop_cmd(self):
-        """发送紧急停止指令"""
+        """取消定时任务，并向 Arduino 发送停止指令。"""
+        self._cancel_repeat()
         if not self.serial_port or not self.serial_port.is_open:
+            self.lbl_status.config(text="定时任务已取消｜Arduino 未连接", fg="red")
             return
         try:
-            self.serial_port.write(bytes([130]))
-            print("发送成功: 紧急停止")
-        except Exception as e:
-            print(f"停止指令发送失败: {e}")
+            if self.serial_port.write(bytes([130])) != 1:
+                raise serial.SerialTimeoutException("串口写入不完整")
+        except (serial.SerialException, OSError) as error:
+            self.lbl_status.config(text=f"定时任务已取消｜停止指令发送失败：{error}", fg="red")
+            return
+
+        self._pump_until = 0.0
+        self.lbl_status.config(text="已发送停止指令", fg="green")
+
 
 if __name__ == "__main__":
     root = tk.Tk()

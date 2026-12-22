@@ -1,6 +1,5 @@
 # %%
 import serial
-import serial.tools.list_ports as list_ports
 import time
 import winsound
 from pathlib import Path
@@ -38,18 +37,13 @@ class ArduinoController:
         self._connect(baudrate)
 
     def _connect(self, baudrate):
-        ports = list_ports.comports()
-        for port in ports:
-            # 根据你的描述，通常设备名包含 Arduino
-            if port.manufacturer and "Arduino" in port.manufacturer:
-                try:
-                    self.conn = serial.Serial(port.device, baudrate, timeout=1)
-                    time.sleep(2) # 等待复位
-                    print(f"[Hardware] Arduino connected on {port.device}")
-                    return
-                except Exception as e:
-                    print(f"[Hardware] Failed to connect Arduino: {e}")
-        print("[Hardware] Warning: No Arduino found. Running in simulation mode.")
+        port = "COM4"
+        try:
+            self.conn = serial.Serial(port, baudrate, timeout=1)
+            time.sleep(2)
+            print(f"[Hardware] Arduino connected on {port}")
+        except Exception as exc:
+            print(f"[Hardware] Failed to connect Arduino on {port}: {exc}. Running in simulation mode.")
 
     def send_event_code(self,code):
         if self.conn and 0 <= code <= 127:

@@ -30,6 +30,11 @@ WAVEFORM.pop("slot", None)
 ROOT = Path(__file__).resolve().parent
 RECORD_GUARD_S = 1.1  # At least 1 s plus scheduling/USB margin on both sides.
 REWARD_DELAY_S = 0.3  # Keep a post-result recording window before automatic water.
+ELECTRICAL_NO_SACCADE_REWARD_FRACTION = 0.70
+ERROR_FEEDBACK_WIDTH_DEG = 6.0
+ERROR_FEEDBACK_DURATION_S = 0.5
+ERROR_FEEDBACK_STATUSES = ("break_1", "break_2", "nofix", "nofix_2")
+ELECTRICAL_EVENT_READOUT_S = 0.05  # Receive late ENDSACC without extending behavioral timestamps.
 NEGATIVE_EVENT_READOUT_S = 0.1  # Allow ENDSACC delivery for movements starting near the deadline.
 DEFAULTS = {
     "Subject ID": "Monkey_H18", "Simulate stimulation": True,
@@ -58,9 +63,9 @@ def bounds(p):
     return tuple(float(p[f"RF {name} (deg)"]) for name in ("x_min", "x_max", "y_min", "y_max"))
 
 
-def make_session_plan(p):
+def make_session_plan(p, *, repeats=1):
     seed = int(p["Random seed"])
-    plan = make_plan(0, seed, bounds(p), p["Intan channels"], repeats=1)
+    plan = make_plan(0, seed, bounds(p), p["Intan channels"], repeats=repeats)
     controls = [i for i, condition in enumerate(plan) if condition["kind"] == "control"]
     for i in random.Random(seed).sample(controls, len(controls)//2):
         plan[i] = dict(kind="negative_control", plan_id=plan[i]["plan_id"])
@@ -96,14 +101,14 @@ LOCKED_RUNTIME_PARAMS = {
 }
 
 
-def validate_runtime(candidate, current):
+def validate_runtime(candidate, current, *, plan_builder=make_session_plan):
     for key in LOCKED_RUNTIME_PARAMS:
         if candidate[key] != current[key]:
             raise ValueError(f"{key} is locked during this session")
-    validate(candidate)
+    validate(candidate, plan_builder=plan_builder)
 
 
-def validate(p):
+def validate(p, *, plan_builder=make_session_plan):
     for key, default in DEFAULTS.items():
         if isinstance(default, (int, float)) and not isinstance(default, bool):
             if not math.isfinite(float(p[key])):
@@ -111,7 +116,7 @@ def validate(p):
     for key in ("Random seed", "Control calibrated level"):
         if int(p[key]) != float(p[key]):
             raise ValueError(f"{key}: integer required")
-    make_plan(0, int(p["Random seed"]), bounds(p), p["Intan channels"], repeats=1)
+    plan_builder(p)
     for key in ("Wait Time (s)", "Fixation Duration Min (ms)",
                 "Fix Window Radius (deg)", "Fixation Point Radius (deg)",
                 "Target diameter (deg)", "Control window radius (deg)",
@@ -127,8 +132,28 @@ def validate(p):
         raise ValueError("ITI (s) must be at least 2 s to clear and prepare during ITI")
     if p["Fixation Duration Max (ms)"] < p["Fixation Duration Min (ms)"]:
         raise ValueError("Fixation maximum must be >= minimum")
-    if p["Control hold (ms)"] > WAVEFORM["nominal_train_ms"] + p["Response after stim (ms)"]:
+    if "Fixation on after stim (ms)" in p:
+        overlap_ms = float(p["Fixation on after stim (ms)"])
+        if not math.isfinite(overlap_ms) or overlap_ms <= 0:
+            raise ValueError("Fixation on after stim (ms) must be positive")
+        if p["Control hold (ms)"] > overlap_ms:
+            raise ValueError("Control hold exceeds Fixation on after stim window")
+    elif p["Control hold (ms)"] > WAVEFORM["nominal_train_ms"] + p["Response after stim (ms)"]:
         raise ValueError("Control hold exceeds response window")
+    if "Electrical nofix_2 reward fraction" in p:
+        frac = float(p["Electrical nofix_2 reward fraction"])
+        if not math.isfinite(frac) or not 0.0 <= frac <= 1.0:
+            raise ValueError("Electrical nofix_2 reward fraction must be in 0..1")
+    if "Photodiode size (px)" in p:
+        pd_size = float(p["Photodiode size (px)"])
+        if not math.isfinite(pd_size) or pd_size <= 0:
+            raise ValueError("Photodiode size (px) must be positive")
+    if "Photodiode intensity" in p:
+        pd_int = int(p["Photodiode intensity"])
+        if not 0 <= pd_int <= 255:
+            raise ValueError("Photodiode intensity must be in 0..255")
+    if "Photodiode corner" in p and p["Photodiode corner"] not in ("bottom_right", "top_right"):
+        raise ValueError("Photodiode corner must be 'bottom_right' or 'top_right'")
     if not 0 <= p["Control calibrated level"] <= 182:
         raise ValueError("White calibration level must be 0..182")
     x0, x1, y0, y1 = bounds(p)
@@ -393,7 +418,8 @@ class EyeEvents:
         raise RuntimeError("EyeLink queue backlog exceeds 20000 items")
 
 
-def launch(args):
+def launch(args, *, task_name="Saccade_Elec_stim_Eyelink_Intan", default_params=DEFAULTS,
+           plan_builder=make_session_plan, plan_protocol=None, position_attempt=None):
     from psychopy import visual, event
     from FineVision_Notebook import FineVision_Notebook
     from SessionNaming import confirm_session_parameters, subject_filename
@@ -404,15 +430,15 @@ def launch(args):
     from FineVision_Util import ArduinoController
     from eyetracker import create_tracker_runtime
 
-    manager = FineVision_Notebook(task_name="Saccade_Elec_stim_Eyelink_Intan",
-        default_params=DEFAULTS, parameter_validator=validate)
+    manager = FineVision_Notebook(task_name=task_name, default_params=default_params,
+        parameter_validator=lambda candidate: validate(candidate, plan_builder=plan_builder))
     if not confirm_session_parameters(manager):
         return
     p = dict(manager.exp_params)
     if args.mouse:
         p["Simulate stimulation"] = True
-    validate(p)
-    plan = make_session_plan(p)
+    validate(p, plan_builder=plan_builder)
+    plan = plan_builder(p)
     stamp = subject_filename(p["Subject ID"]) + "_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     out = ROOT / "experiment_logs" / ("Saccade_Elec_Intan_" + stamp)
     out.mkdir(parents=True)
@@ -421,6 +447,11 @@ def launch(args):
     calibration = _load_calibration()
     level = int(p["Control calibrated level"])
     rgb = calibration["rgb_by_color"]["Gray"][level]
+    plan_metadata = {"plan_protocol": plan_protocol} if plan_protocol is not None else {}
+    pd_size_px = int(round(float(p.get("Photodiode size (px)", 160))))
+    pd_inset_px = 10
+    pd_corner = p.get("Photodiode corner", "bottom_right")
+    pd_intensity = int(p.get("Photodiode intensity", 255))
     (out / "session.json").write_text(json.dumps(dict(parameters=p, waveform=WAVEFORM,
         stimulation_marker=dict(output="DIGITAL-OUT-01", recording_input="DIGITAL-IN-02",
             enabled=not p["Simulate stimulation"], period_ms=1, high_ms=0.5,
@@ -429,13 +460,20 @@ def launch(args):
             trigger="KeyPressF1_shared_with_electrode", hardware_timing_verified=False),
         calibration=calibration, background=background, mouse=args.mouse, endpoint_frame="screen_center_deg",
         onset_reference="display_flip_simulation_or_Intan_command_dispatch",
-        log_schema_version=5, recording_continuous=False,
-        response_timing_policy="received_and_qualified_by_deadline_no_grace",
+        log_schema_version=7, recording_continuous=False,
+        error_feedback=dict(shape="red_x", center_deg=[0, 0], width_deg=ERROR_FEEDBACK_WIDTH_DEG,
+                            duration_s=ERROR_FEEDBACK_DURATION_S, statuses=ERROR_FEEDBACK_STATUSES,
+                            excluded_by_kind={"stim": ["nofix_2"]}),
+        electrical_no_saccade_reward_fraction=float(p.get("Electrical nofix_2 reward fraction", ELECTRICAL_NO_SACCADE_REWARD_FRACTION)),
+        response_timing_policy="electrical_event_receipt_50ms_after_behavioral_deadline",
+        electrical_event_readout_ms=ELECTRICAL_EVENT_READOUT_S*1000,
         negative_control_event_readout_s=NEGATIVE_EVENT_READOUT_S,
         acquisition_note="RHX stops during ITI parameter uploads; see intan_acquisition.jsonl", timestamp_units=dict(pc="seconds", eyelink="milliseconds"),
         fixation_photodiode_cycles=10, stimulus_duration_s=WAVEFORM["nominal_train_ms"]/1000,
-        photodiode_size_px=160,
-        photodiode_inset_px=10, photodiode_corner="bottom_right"), ensure_ascii=False, indent=2), encoding="utf-8")
+        photodiode_size_px=pd_size_px,
+        photodiode_inset_px=pd_inset_px, photodiode_corner=pd_corner,
+        photodiode_intensity=pd_intensity, **plan_metadata),
+        ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
     class Task(SaccadeTask):
@@ -444,6 +482,20 @@ def launch(args):
 
         def _to_y_pixels(self, angle_deg):
             return math.tan(math.radians(angle_deg))*self.viewing_distance_cm/self.monitor_height_cm*self.win_sub.size[1]
+
+        def _build_visuals(self):
+            super()._build_visuals()
+            half_width = self._to_x_pixels(ERROR_FEEDBACK_WIDTH_DEG / 2)
+            half_height = self._to_y_pixels(ERROR_FEEDBACK_WIDTH_DEG / 2)
+            vertices = ((-1, -.78), (-.78, -1), (0, -.22), (.78, -1), (1, -.78), (.22, 0),
+                        (1, .78), (.78, 1), (0, .22), (-.78, 1), (-1, .78), (-.22, 0))
+            self.error_markers = [
+                visual.ShapeStim(win, vertices=[(x * sx, y * sy) for x, y in vertices],
+                                 pos=(0, 0), units="pix", fillColor="red", lineColor=None,
+                                 autoLog=False)
+                for win, sx, sy in ((self.win_sub, half_width, half_height),
+                                    (self.win_ctl, half_width * self.scale_x, half_height * self.scale_y))
+            ]
 
         def __init__(self, backend, sub, ctl):
             self.win_sub, self.win_ctl = sub, ctl
@@ -470,10 +522,11 @@ def launch(args):
                 "Stim Window Radius (deg)": p["Control window radius (deg)"]})
             self.task_manager = SimpleNamespace(exp_params=bp)
             self.update_params()
-            self.pd = visual.Rect(sub, width=160, height=160, units="pix",
-                pos=(sub.size[0]/2 - 90, -sub.size[1]/2 + 90),
-                colorSpace="rgb255", fillColor=(255, 255, 255),
-                lineColor=(255, 255, 255), autoLog=False)
+            pd_y = (sub.size[1]/2 - pd_inset_px - pd_size_px/2) if pd_corner == "top_right" else (-sub.size[1]/2 + pd_inset_px + pd_size_px/2)
+            self.pd = visual.Rect(sub, width=pd_size_px, height=pd_size_px, units="pix",
+                pos=(sub.size[0]/2 - pd_inset_px - pd_size_px/2, pd_y),
+                colorSpace="rgb255", fillColor=(pd_intensity, pd_intensity, pd_intensity),
+                lineColor=(pd_intensity, pd_intensity, pd_intensity), autoLog=False)
             self.info = visual.TextStim(ctl, pos=(0, 195), height=16, color="white")
             self.frame_id = 0
             self.attempt = 0
@@ -543,6 +596,14 @@ def launch(args):
                 self.fix_window_ctl.draw()
             if self.row and self.row["kind"] in ("control", "precontrol"):
                 self.stim_window_ctl.draw()
+            feedback_status = self.row.get("error_feedback_status") if self.row else None
+            feedback_pending = feedback_status is not None and "error_feedback_off_pc" not in self.row
+            feedback_on = self.row.get("error_feedback_on_pc") if feedback_pending else None
+            show_feedback = feedback_pending and (
+                feedback_on is None or time.perf_counter() < feedback_on + ERROR_FEEDBACK_DURATION_S)
+            if show_feedback:
+                for marker in self.error_markers:
+                    marker.draw()
             pd_on = bool(stim_pd or self.fix_pd)
             if pd_on:
                 self.pd.draw()
@@ -556,6 +617,14 @@ def launch(args):
                 self.flip_pc = pc
                 for label in marks:
                     self.mark(label, pc=pc, frame=self.frame_id)
+                if show_feedback and feedback_on is None:
+                    self.row["error_feedback_on_pc"] = pc
+                    self.mark("ERROR_FEEDBACK_ON", pc=pc, frame=self.frame_id, status=feedback_status)
+                elif feedback_pending and not show_feedback:
+                    self.row["error_feedback_off_pc"] = pc
+                    self.mark("ERROR_FEEDBACK_OFF", pc=pc, frame=self.frame_id, status=feedback_status)
+                    if self.row["status"] == feedback_status:
+                        self.mark("TRIAL_BLACKOUT", pc=pc, frame=self.frame_id)
                 if pd_on != self.last_pd:
                     self.mark("PD_ON" if pd_on else "PD_OFF", pc=pc, frame=self.frame_id)
                     if self.row and not stim_pd and "stimon_pc" not in self.row:
@@ -571,7 +640,8 @@ def launch(args):
             self.win_ctl.flip()
             self.frames_log.write(dict(attempt=self.attempt, frame=self.frame_id, flip_pc=self.flip_pc,
                 gaze_sample_eyelink=sample_eyelink,
-                fix=fix, stim=stim, pd=pd_on, gaze_x=gaze["x"], gaze_y=gaze["y"], valid=bool(gaze["valid"])))
+                fix=fix, stim=stim, pd=pd_on, error_feedback=show_feedback,
+                gaze_x=gaze["x"], gaze_y=gaze["y"], valid=bool(gaze["valid"])))
             self.last_pd = pd_on
             self.frame_id += 1
             self.fix_pd = max(0, self.fix_pd-1)
@@ -594,7 +664,7 @@ def launch(args):
             manager.exp_params.update(p)
             action = manager.prompt_for_runtime_parameters(
                 disabled_parameters=LOCKED_RUNTIME_PARAMS,
-                parameter_validator=lambda candidate: validate_runtime(candidate, p),
+                parameter_validator=lambda candidate: validate_runtime(candidate, p, plan_builder=getattr(self, 'plan_builder', make_session_plan)),
                 allow_recalibration=bool(self.reader and self.reader.raw),
                 idle_callback=self.reader.pump_pause_data if self.reader else None,
                 title="Saccade electrical stimulation / 运行中参数",
@@ -610,7 +680,7 @@ def launch(args):
                 self.mark("PARAMETER_EDIT_CANCELLED")
                 raise TaskAbort()
             updated = dict(manager.exp_params)
-            validate_runtime(updated, p)
+            validate_runtime(updated, p, plan_builder=getattr(self, 'plan_builder', make_session_plan))
             changes = {key: dict(old=p[key], new=updated[key]) for key in p
                        if p[key] != updated[key]}
             p.update(updated)
@@ -693,7 +763,11 @@ def launch(args):
                             status="running", reward=False, saccade=None)
             self.row["parameter_revision"] = self.parameter_revision
             self.row['calibration_revision'] = getattr(self.reader, 'calibration_revision', 0)
-            self.mark("TRIALID", plan_id=condition["plan_id"], condition=condition)
+            geometry = {}
+            if getattr(self, "position_attempt", None):
+                geometry = self.position_attempt(self, p)
+                self.row.update(geometry)
+            self.mark("TRIALID", plan_id=condition["plan_id"], condition=condition, **geometry)
             if self.reader:
                 self.row.update(self.reader.synchronize())
             if condition["kind"] == "negative_control":
@@ -735,6 +809,16 @@ def launch(args):
                 self.pending_events.clear()
                 if not self.in_fix(g):
                     return "break_1"
+            overlap_mode = "Fixation on after stim (ms)" in p
+            if overlap_mode:
+                self.row["fixation_hold_actual_s"] = self.flip_pc - acquired
+                self.row["fixation_hold_overrun_s"] = max(0., self.flip_pc-self.row["fixoff_deadline_pc"])
+                if condition["kind"] == "negative_control":
+                    return self.negative_control_response(g, fix_on=True)
+                if self.reader:
+                    self.reader.drain(self.attempt)
+                self.pending_events.clear()
+                return self.response(condition, g)
             g = self.frame(marks=("FIXOFF",))
             self.row["fixoff_pc"] = self.flip_pc
             self.row["fixation_hold_actual_s"] = self.flip_pc - acquired
@@ -758,16 +842,16 @@ def launch(args):
             self.pending_events.clear()
             return self.response(condition, g)
 
-        def negative_control_response(self, initial_gaze):
-            start = self.row["fixoff_pc"]
+        def negative_control_response(self, initial_gaze, fix_on=False):
+            start = self.flip_pc if fix_on else self.row["fixoff_pc"]
             deadline = start + p["Negative control hold (ms)"]/1000
             readout_deadline = deadline + NEGATIVE_EVENT_READOUT_S
             to_ms = self.reader.tracker_ms if self.reader else lambda pc: pc*1000
             start_ms, deadline_ms = to_ms(start), to_ms(deadline)
             threshold = p["Saccade threshold (deg)"]
             self.row.update(response_success_criterion="fixation_hold_without_saccade",
-                            response_timing_policy="fixoff_window_with_endsacc_readout",
-                            response_deadline_reference="fixoff_pc",
+                            response_timing_policy=("fixon_overlap_window_with_endsacc_readout" if fix_on else "fixoff_window_with_endsacc_readout"),
+                            response_deadline_reference=("negative_control_on_pc" if fix_on else "fixoff_pc"),
                             response_deadline_pc=deadline,
                             negative_control_readout_deadline_pc=readout_deadline)
             self.mark("NEGATIVE_CONTROL_ON", pc=start, deadline_pc=deadline)
@@ -776,7 +860,7 @@ def launch(args):
             observed_fixation = False
             while True:
                 frame_start = time.perf_counter()
-                g = self.frame()
+                g = self.frame(fix=fix_on)
                 for s in self.pending_events:
                     saccade_start = event_time_ms(s, "start")
                     if (start_ms <= saccade_start < deadline_ms
@@ -810,16 +894,27 @@ def launch(args):
                     if not observed_fixation:
                         reason = "negative_control_missing_gaze"
                     break
+            if fix_on:
+                self.frame(marks=("FIXOFF",))
+                self.row["fixoff_pc"] = self.flip_pc
             self.row.update(response_end_pc=end, response_end_reason=reason,
                             response_finished_pc=time.perf_counter())
             self.mark("RESPONSE_END", pc=end, reason=reason)
             return "success" if reason == "fixation_hold_complete" else "break_2"
 
         def response(self, condition, initial_gaze):
-            self.row["response_timing_policy"] = "received_and_qualified_by_deadline_no_grace"
             control = condition["kind"] != "stim"
+            fix_on_mode = "Fixation on after stim (ms)" in p
+            readout_s = 0.0 if control else (NEGATIVE_EVENT_READOUT_S if fix_on_mode else ELECTRICAL_EVENT_READOUT_S)
+            self.row["response_timing_policy"] = (
+                "received_and_qualified_by_deadline_no_grace" if control else
+                ("electrical_start_by_deadline_100ms_endsacc_readout" if fix_on_mode else
+                 "electrical_event_receipt_50ms_after_behavioral_deadline"))
+            self.row["event_readout_ms"] = readout_s * 1000
             self.row["response_success_criterion"] = (
-                "target_window_hold_only" if control else "qualified_saccade")
+                "target_window_hold_only" if control else
+                ("qualified_saccade_start" if fix_on_mode else "qualified_saccade"))
+            overlap_ms = float(p["Fixation on after stim (ms)"]) if fix_on_mode else None
             visible = control or p["Simulate stimulation"]
             self.trigger = None
             def onset(pc):
@@ -827,11 +922,14 @@ def launch(args):
                 self.row["gap_actual_s"] = pc-self.row["fixoff_pc"] if "fixoff_pc" in self.row else None
                 self.row["gap_overrun_s"] = max(0., pc-self.row["gap_deadline_pc"]) if "gap_deadline_pc" in self.row else None
                 self.row["stimoff_deadline_pc"] = pc + WAVEFORM["nominal_train_ms"]/1000
+                if fix_on_mode:
+                    self.row["fixoff_deadline_pc"] = pc + overlap_ms/1000
+                    self.row["fixation_on_after_stim_ms"] = overlap_ms
                 if not control:
                     self.row["delivered"] = True
                 if self.worker and not control:
                     self.trigger = self.worker.submit("trigger", condition)
-            self.frame(stim=visible, stim_pd=True, marks=("STIMON",), callback=onset)
+            self.frame(fix=fix_on_mode, stim=visible, stim_pd=True, marks=("STIMON",), callback=onset)
             onset_pc = self.row["stimon_pc"]
             onset_ref = onset_pc
             off_pc = None
@@ -854,15 +952,29 @@ def launch(args):
                 if self.trigger and "command_pc" not in self.trigger and time.perf_counter()-onset_pc > 10:
                     raise RuntimeError("Stimulation dispatch timed out; no automatic retry")
                 show = time.perf_counter() < self.row["stimoff_deadline_pc"]
-                marks = ("STIMOFF",) if not show and off_pc is None else ()
-                g = self.frame(stim=visible and show, stim_pd=show, marks=marks)
-                if marks:
+                fix_show = fix_on_mode and (time.perf_counter() < self.row["fixoff_deadline_pc"])
+                marks = []
+                if not show and off_pc is None:
+                    marks.append("STIMOFF")
+                if fix_on_mode and not fix_show and "fixoff_pc" not in self.row:
+                    marks.append("FIXOFF")
+                g = self.frame(fix=fix_show, stim=visible and show, stim_pd=show, marks=tuple(marks))
+                if not show and off_pc is None:
                     off_pc = self.flip_pc
                     self.row["stimoff_pc"] = off_pc
                     self.row["stimulus_display_actual_s"] = off_pc-onset_pc
-                # Visual condition follows actual display offset. Electrical
-                # condition uses command dispatch + nominal train duration.
-                if self.worker and not control and self.trigger and "command_pc" in self.trigger:
+                if "FIXOFF" in marks:
+                    self.row["fixoff_pc"] = self.flip_pc
+                # Visual condition follows actual display offset (or overlap window).
+                # Electrical condition uses command dispatch + nominal train duration (or overlap window).
+                if fix_on_mode:
+                    if self.worker and not control and self.trigger and "command_pc" in self.trigger:
+                        deadline_pc = onset_ref + overlap_ms/1000
+                        self.row["response_deadline_reference"] = "stim_command_pc_plus_fixation_on_after_stim"
+                    elif not (self.worker and not control):
+                        deadline_pc = onset_ref + overlap_ms/1000
+                        self.row["response_deadline_reference"] = "stimon_pc_plus_fixation_on_after_stim"
+                elif self.worker and not control and self.trigger and "command_pc" in self.trigger:
                     deadline_pc = onset_ref + (WAVEFORM["nominal_train_ms"] + p["Response after stim (ms)"])/1000
                     self.row["response_deadline_reference"] = "stim_command_pc_plus_nominal_train"
                 elif not (self.worker and not control) and off_pc is not None:
@@ -870,6 +982,7 @@ def launch(args):
                     self.row["response_deadline_reference"] = "stimoff_pc"
                 if deadline_pc is not None:
                     self.row["response_deadline_pc"] = deadline_pc
+                    self.row["event_receipt_deadline_pc"] = deadline_pc + readout_s
                 candidates.extend(self.pending_events)
                 self.pending_events.clear()
                 now = time.perf_counter()
@@ -888,19 +1001,19 @@ def launch(args):
                 candidate_deadline = deadline_pc if deadline_pc is not None else now
                 ready = not (self.worker and not control) or (self.trigger and "command_pc" in self.trigger)
                 for s in sorted(candidates if ready and not control else [], key=lambda e: event_time_ms(e, "start")):
-                    # Both receipt and qualification must occur by the deadline.
-                    # A display frame or RAW reconstruction may finish after it.
-                    if deadline_pc is not None and (time.perf_counter() > deadline_pc
-                            or s.get("received_pc", now) > deadline_pc):
+                    # Only receipt is limited by C; event timestamps remain limited by B.
+                    # A frame/RAW reconstruction may finish after C for an event received by C.
+                    if not onset_ref <= s.get("received_pc", now):
                         continue
-                    if not qualifies(s, to_ms(onset_ref), to_ms(candidate_deadline), p["Saccade threshold (deg)"]):
+                    if deadline_pc is not None and s.get("received_pc", now) > self.row["event_receipt_deadline_pc"]:
+                        continue
+                    if not qualifies(s, to_ms(onset_ref), to_ms(candidate_deadline), p["Saccade threshold (deg)"],
+                                     end_by_deadline=not fix_on_mode):
                         continue
                     if control and math.dist(s["end_deg"], self.row["target_screen_deg"]) > p["Control window radius (deg)"]:
                         continue
                     if accepted is None:
                         qualified_pc = time.perf_counter()
-                        if deadline_pc is not None and qualified_pc > deadline_pc:
-                            continue
                         accepted = s
                         self.row["saccade_qualified_pc"] = qualified_pc
                 # Controls depend only on valid gaze held inside the target.
@@ -917,11 +1030,12 @@ def launch(args):
                             held = True
                     elif hold_start is not None:
                         broken = True
+                        self.row["error_feedback_status"] = "break_2"
                 train_complete = not (self.worker and not control) or (self.trigger and "command_pc" in self.trigger
                     and now >= self.trigger["command_pc"] + WAVEFORM["nominal_train_ms"]/1000)
                 if off_pc is not None and train_complete and (
                         (control and held) or (not control and accepted is not None)):
-                    if "response_end_pc" not in self.row:
+                    if "response_end_pc" not in self.row or (not control and accepted is not None):
                         self.row["response_end_pc"] = min(now, deadline_pc) if deadline_pc is not None else now
                         self.row["response_end_reason"] = "qualified_saccade" if not control else "target_hold_complete"
                         self.mark("RESPONSE_END", pc=self.row["response_end_pc"], reason=self.row["response_end_reason"])
@@ -930,8 +1044,14 @@ def launch(args):
                     self.row["response_end_pc"] = deadline_pc
                     self.row["response_end_reason"] = "deadline"
                     self.mark("RESPONSE_END", pc=deadline_pc, reason="deadline")
-                # No additional event-arrival window after the response deadline.
-                if off_pc is not None and deadline_pc is not None and now >= deadline_pc:
+                # Keep draining until C for electrical trials; gaze controls still end at B.
+                if off_pc is not None and deadline_pc is not None and now >= self.row["event_receipt_deadline_pc"]:
+                    # Finish RAW reconstruction for events received by C; the reader
+                    # expires missing boundaries after its existing 150 ms timeout.
+                    pending = getattr(self.reader, "pending_saccades", [])
+                    if not control and any(onset_ref <= e["received_pc"] <= self.row["event_receipt_deadline_pc"]
+                                           for e in pending):
+                        continue
                     break
             self.row["response_finished_pc"] = time.perf_counter()
             if self.trigger:
@@ -949,19 +1069,32 @@ def launch(args):
 
         def finish(self, status):
             self.fix_pd = 0
-            self.frame(marks=("TRIAL_BLACKOUT",))
-            reward = status == "success" or (self.row["kind"] == "stim" and status == "nofix_2" and p["Reward electrical nofix_2"])
-            self.row.update(status=status, reward=bool(reward), end_pc=time.perf_counter())
+            self.row["status"] = status
+            stim_without_saccade = self.row["kind"] == "stim" and status == "nofix_2"
+            feedback_pending = (status in ERROR_FEEDBACK_STATUSES and not stim_without_saccade
+                                and "error_feedback_off_pc" not in self.row)
+            if feedback_pending:
+                self.row["error_feedback_status"] = status
+                self.frame()
+            else:
+                self.frame(marks=("TRIAL_BLACKOUT",))
+            partial_reward = stim_without_saccade and p["Reward electrical nofix_2"]
+            reward = status == "success" or partial_reward
+            reward_fraction = float(p.get("Electrical nofix_2 reward fraction", ELECTRICAL_NO_SACCADE_REWARD_FRACTION)) if partial_reward else float(reward)
+            reward_duration_ms = round(p["Reward Length (s)"] * reward_fraction * 1000)
+            self.row.update(reward=reward, reward_fraction=reward_fraction,
+                            reward_duration_ms=reward_duration_ms, end_pc=time.perf_counter())
             if reward:
                 self.row["reward_delay_s"] = REWARD_DELAY_S
                 self.row["reward_deadline_pc"] = self.row["end_pc"] + REWARD_DELAY_S
                 self.mark("REWARD_DELAY_START", delay_s=REWARD_DELAY_S,
                           deadline_pc=self.row["reward_deadline_pc"], reason=status)
                 self.delay(max(0., self.row["reward_deadline_pc"]-time.perf_counter()))
-                self.row["reward_pc"] = self.mark("REWARD", reason=status)
+                self.row["reward_pc"] = self.mark("REWARD", reason=status, fraction=reward_fraction,
+                                                 duration_ms=reward_duration_ms)
                 if self.arduino:
                     self.arduino.trial_success()
-                    self.arduino.reward(round(p["Reward Length (s)"]*1000))
+                    self.arduino.reward(reward_duration_ms)
             elif self.arduino:
                 if status.startswith("break"):
                     self.arduino.trial_break()
@@ -972,10 +1105,14 @@ def launch(args):
             self.mark("TRIAL_RESULT", status=status)
             # Reward is scheduled asynchronously on Arduino. Treat its expected
             # end, as well as all trial output commands, as protected events.
-            reward_end = self.row.get("reward_pc", 0) + (p["Reward Length (s)"] if reward else 0)
+            reward_end = self.row.get("reward_pc", 0) + reward_duration_ms / 1000
             boundary = max(time.perf_counter(), reward_end)
             if time.perf_counter() < boundary:
                 self.delay(boundary-time.perf_counter())
+            if feedback_pending:
+                while "error_feedback_off_pc" not in self.row:
+                    self.frame()
+                    self.pending_events.clear()
             self.row["recording_event_end_pc"] = time.perf_counter()
             self.row["recording_protect_until_pc"] = self.row["recording_event_end_pc"] + RECORD_GUARD_S
             if self.worker:
@@ -984,7 +1121,8 @@ def launch(args):
             self.trials_log.write(self.row)
             print(f"Plan {self.row['plan_id']}/{len(plan)} attempt {self.attempt}: {status}")
             if status.startswith("break"):
-                self.delay(p["Timeout (s)"])
+                feedback_wait_s = max(0., self.row.get("error_feedback_off_pc", boundary) - boundary)
+                self.delay(max(0., p["Timeout (s)"] - feedback_wait_s))
 
         def run(self):
             if self.worker:
@@ -1079,8 +1217,9 @@ def launch(args):
                             if "command_pc" in self.trigger:
                                 train_end = self.trigger["command_pc"] + WAVEFORM["nominal_train_ms"]/1000
                                 time.sleep(max(0, train_end-time.perf_counter()))
-                        if self.row:
-                            reward_end = self.row.get("reward_pc", 0)+p["Reward Length (s)"]
+                        if self.row and "reward_pc" in self.row:
+                            duration_ms = self.row.get("reward_duration_ms", round(p["Reward Length (s)"] * 1000))
+                            reward_end = self.row["reward_pc"] + duration_ms / 1000
                             time.sleep(max(0, reward_end-time.perf_counter()))
                         tail = self.worker.submit("protect_trial_tail")
                         deadline = time.perf_counter()+15
@@ -1119,11 +1258,13 @@ def launch(args):
                 dict(sample_source=tracker.sample_source, active_eye=tracker.active_eye,
                      calibration_file=tracker.calibration_file,
                      right_eye_coefficients=loaded_calibration), indent=2), encoding="utf-8")
-        sub = visual.Window(screen=0 if args.mouse else 1, size=(1920,1080),
+        sub = visual.Window(screen=0, size=(1920,1080),
             fullscr=False, waitBlanking=True, color=background_color, units="pix", allowGUI=False)
-        ctl = visual.Window(screen=0, size=(800,450), fullscr=False, waitBlanking=False,
+        ctl = visual.Window(screen=1, size=(800,450), fullscr=False, waitBlanking=False,
             color=background_color, units="pix", title="Saccade electrical stimulation — N edit / Space pause / Esc stop")
         task = Task(tracker, sub, ctl)
+        task.position_attempt = position_attempt
+        task.plan_builder = plan_builder
         task.run()
     except TaskAbort:
         print("Task stopped by operator.")

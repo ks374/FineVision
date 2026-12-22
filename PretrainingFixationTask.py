@@ -33,8 +33,8 @@ DEFAULT_PARAMS = {
     "Maximum Fixation Display (s)": 5.0,
     "Reward Duration (ms)": 300,
     "Black Screen Duration (s)": 2.0,
-    "Subject Screen Index": 1,
-    "Control Screen Index": 0,
+    "Subject Screen Index": 0,
+    "Control Screen Index": 1,
     "Full Screen": False,
 }
 

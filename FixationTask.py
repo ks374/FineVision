@@ -291,9 +291,9 @@ def main():
             screen_size=(1920, 1080), qy_sample_rate=100)
         runtime.send_event(f"SESSION_ZERO PERF_COUNTER {session_t0:.9f} UTC {utc}")
         runtime.send_event(f"CLOCK_SYNC SESSION_TIME {time.perf_counter() - session_t0:.9f}")
-        subject = visual.Window(screen=1, size=[1920, 1080], fullscr=True,
+        subject = visual.Window(screen=0, size=[1920, 1080], fullscr=True,
                                 waitBlanking=True, color="black", units="pix", allowGUI=False)
-        control = visual.Window(screen=0, size=[800, 450], fullscr=False,
+        control = visual.Window(screen=1, size=[800, 450], fullscr=False,
                                 waitBlanking=False, color="black", units="pix", title="Fixation Control View")
         task = FixationTask(subject, control, runtime.gaze_source, manager,
                             globals().get("IS_SIMULATING_OVERRIDE", 0), folder, session_id, session_t0, utc)

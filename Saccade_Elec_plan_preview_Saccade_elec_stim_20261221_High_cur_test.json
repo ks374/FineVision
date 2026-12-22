@@ -1,0 +1,8942 @@
+[
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      12.43635233235021,
+      -14.523094838464301
+    ],
+    "plan_id": 1
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      3.59362267975413,
+      -17.501870323165424
+    ],
+    "plan_id": 2
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      9.19217705243465,
+      -13.7387000964243
+    ],
+    "plan_id": 3
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      13.39194740830817,
+      -17.726175662475125
+    ],
+    "plan_id": 4
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      8.77867163812207,
+      -4.682204621864763
+    ],
+    "plan_id": 5
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      7.032513998638595,
+      -12.505120251039257
+    ],
+    "plan_id": 6
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      15.426126117840532,
+      -17.6518277926737
+    ],
+    "plan_id": 7
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      2.562965110042027,
+      -6.177751947748085
+    ],
+    "plan_id": 8
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      2.4967000360244027,
+      -15.231785015595174
+    ],
+    "plan_id": 9
+  },
+  {
+    "kind": "precontrol",
+    "target_deg": [
+      1.4134445397380226,
+      -12.835364833983313
+    ],
+    "plan_id": 10
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      5.119693975992375,
+      -5.461107946966724
+    ],
+    "plan_id": 11
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      13.020102556471949,
+      -8.321221861529768
+    ],
+    "plan_id": 12
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      3.635685624472483,
+      -14.18343919740255
+    ],
+    "plan_id": 13
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      17.711174838214767,
+      -0.15051232865993214
+    ],
+    "plan_id": 14
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      0.015157479121653328,
+      -15.742398081001403
+    ],
+    "plan_id": 15
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      3.903608128734827,
+      -3.376690407879181
+    ],
+    "plan_id": 16
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      0.290490279695935,
+      -14.043316421107583
+    ],
+    "plan_id": 17
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 18
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      13.397902769591049,
+      -16.87558612474028
+    ],
+    "plan_id": 19
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      15.438402899199723,
+      -11.616930262766953
+    ],
+    "plan_id": 20
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      9.176500504771752,
+      -17.61266164444019
+    ],
+    "plan_id": 21
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      10.017461916226283,
+      -0.7875123338917014
+    ],
+    "plan_id": 22
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      13.312159361062774,
+      -2.717775403949968
+    ],
+    "plan_id": 23
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      16.794637719971604,
+      -4.801487659431887
+    ],
+    "plan_id": 24
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      12.256621159367972,
+      -13.887058167175995
+    ],
+    "plan_id": 25
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      4.317180791583855,
+      -8.43171274326652
+    ],
+    "plan_id": 26
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      8.925077966984935,
+      -0.23052726200042173
+    ],
+    "plan_id": 27
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      11.95651552942862,
+      -17.279084908865322
+    ],
+    "plan_id": 28
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      14.266994108806418,
+      -11.513289642638345
+    ],
+    "plan_id": 29
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      6.422643031902321,
+      -16.9316835851669
+    ],
+    "plan_id": 30
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      2.3103749940626273,
+      -2.841505630842164
+    ],
+    "plan_id": 31
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      9.115112961206862,
+      -5.026354255682763
+    ],
+    "plan_id": 32
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      5.9989732311734185,
+      -16.31443145774327
+    ],
+    "plan_id": 33
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      6.455159427257958,
+      -13.643001379011768
+    ],
+    "plan_id": 34
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      14.371927476287052,
+      -16.38314723784881
+    ],
+    "plan_id": 35
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      5.975623605534352,
+      -13.920213272148393
+    ],
+    "plan_id": 36
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      4.771886762755428,
+      -3.8760081290519697
+    ],
+    "plan_id": 37
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      12.09641360054873,
+      -17.466971460784794
+    ],
+    "plan_id": 38
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      14.500085859226015,
+      -1.0607526112279153
+    ],
+    "plan_id": 39
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      4.538509236386676,
+      -7.029582830181003
+    ],
+    "plan_id": 40
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      3.7961032784011115,
+      -8.009779625456193
+    ],
+    "plan_id": 41
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      11.435305464756397,
+      -12.578753933867539
+    ],
+    "plan_id": 42
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      3.327327997854486,
+      -3.139950227571074
+    ],
+    "plan_id": 43
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      8.338465078219873,
+      -12.632733580902197
+    ],
+    "plan_id": 44
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      4.899826494276954,
+      -17.068971410719712
+    ],
+    "plan_id": 45
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      8.749711212008162,
+      -16.2604236793221
+    ],
+    "plan_id": 46
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      13.500195105234258,
+      -6.670527676629877
+    ],
+    "plan_id": 47
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      0.7032409864829461,
+      -0.657336701275586
+    ],
+    "plan_id": 48
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      14.685141112476561,
+      -5.320672683950836
+    ],
+    "plan_id": 49
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 50
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      6.045416127925561,
+      -8.250477328593774
+    ],
+    "plan_id": 51
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      14.536671203501223,
+      -4.771415044618056
+    ],
+    "plan_id": 52
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      12.453160965326855,
+      -9.30876407241107
+    ],
+    "plan_id": 53
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      3.0313261691905913,
+      -12.164063162822393
+    ],
+    "plan_id": 54
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      11.203110827782151,
+      -5.294617869658991
+    ],
+    "plan_id": 55
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      9.734030921591302,
+      -17.997904444064858
+    ],
+    "plan_id": 56
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      1.2649839696577763,
+      -5.650251525790043
+    ],
+    "plan_id": 57
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      12.290614000062119,
+      -10.307192009857916
+    ],
+    "plan_id": 58
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      11.696043083531864,
+      -5.400945918035399
+    ],
+    "plan_id": 59
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      5.193316340882756,
+      -15.293430299765626
+    ],
+    "plan_id": 60
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      4.762727354831986,
+      -5.063102545057012
+    ],
+    "plan_id": 61
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      7.675087641859308,
+      -14.42130576838302
+    ],
+    "plan_id": 62
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      8.662405106405265,
+      -9.657627508032357
+    ],
+    "plan_id": 63
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      7.7214750528738865,
+      -1.916188521377208
+    ],
+    "plan_id": 64
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      8.121633925230839,
+      -9.566313858967673
+    ],
+    "plan_id": 65
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      8.927159404770201,
+      -10.269853866333502
+    ],
+    "plan_id": 66
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      8.715473345541266,
+      -1.393131542925385
+    ],
+    "plan_id": 67
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      15.697392803739419,
+      -1.5402506002948897
+    ],
+    "plan_id": 68
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      2.940350833705393,
+      -6.478179053644629
+    ],
+    "plan_id": 69
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      16.443986310867686,
+      -11.41379356947098
+    ],
+    "plan_id": 70
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      16.886441886595694,
+      -9.781530950397944
+    ],
+    "plan_id": 71
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      5.2021006844040985,
+      -16.622741061164895
+    ],
+    "plan_id": 72
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      0.25142555224740626,
+      -7.979720448429944
+    ],
+    "plan_id": 73
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      5.717961938530816,
+      -4.659619846933898
+    ],
+    "plan_id": 74
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      14.880633596316587,
+      -14.199833002439677
+    ],
+    "plan_id": 75
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      5.372902829427793,
+      -9.129536513087169
+    ],
+    "plan_id": 76
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      6.665429154847028,
+      -9.102613286356101
+    ],
+    "plan_id": 77
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      16.741919100344482,
+      -6.90520702207124
+    ],
+    "plan_id": 78
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      17.37141056373091,
+      -17.166580441002928
+    ],
+    "plan_id": 79
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      13.545758608379463,
+      -17.790623766732814
+    ],
+    "plan_id": 80
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      17.718209714112238,
+      -12.88057092201912
+    ],
+    "plan_id": 81
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 82
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      15.53203737258597,
+      -15.950906747944744
+    ],
+    "plan_id": 83
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      14.289048531980631,
+      -1.908208384166553
+    ],
+    "plan_id": 84
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      17.404262819593036,
+      -5.613059807235526
+    ],
+    "plan_id": 85
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      3.6462364178691207,
+      -14.075590465920262
+    ],
+    "plan_id": 86
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      13.069981844499763,
+      -0.8983884399881177
+    ],
+    "plan_id": 87
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      10.878236711762659,
+      -17.219221292912703
+    ],
+    "plan_id": 88
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      15.566660525261758,
+      -15.997640905183609
+    ],
+    "plan_id": 89
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 90
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      3.8006365304495318,
+      -2.430666510334378
+    ],
+    "plan_id": 91
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      13.439265154319363,
+      -14.64458392422001
+    ],
+    "plan_id": 92
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      15.49630437711491,
+      -14.935233787275664
+    ],
+    "plan_id": 93
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      5.053575939265145,
+      -2.2546338950547984
+    ],
+    "plan_id": 94
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      11.276846408880427,
+      -5.641603071820638
+    ],
+    "plan_id": 95
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      3.1381314752863263,
+      -9.10619310355541
+    ],
+    "plan_id": 96
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      12.916259834348603,
+      -3.8961051738011054
+    ],
+    "plan_id": 97
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      0.8606547899579554,
+      -1.5010440713893125
+    ],
+    "plan_id": 98
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      3.631633985573038,
+      -5.036869814991864
+    ],
+    "plan_id": 99
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      9.180480418463825,
+      -12.94904268831812
+    ],
+    "plan_id": 100
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      2.137086082816632,
+      -3.63049153448687
+    ],
+    "plan_id": 101
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      12.182205863693628,
+      -2.194290761944675
+    ],
+    "plan_id": 102
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      5.788579028465326,
+      -12.470816045413367
+    ],
+    "plan_id": 103
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      14.820238429950791,
+      -14.11583306990599
+    ],
+    "plan_id": 104
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      11.593920841675347,
+      -4.73644237556112
+    ],
+    "plan_id": 105
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      0.6051044930312773,
+      -4.564739047805981
+    ],
+    "plan_id": 106
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      10.972742569040264,
+      -10.19469715355785
+    ],
+    "plan_id": 107
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      10.600629779061562,
+      -12.109032973308885
+    ],
+    "plan_id": 108
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      5.3506251438286,
+      -14.38774735942123
+    ],
+    "plan_id": 109
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      9.548346790892683,
+      -14.790744862268463
+    ],
+    "plan_id": 110
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      10.757245989166034,
+      -8.801952477572518
+    ],
+    "plan_id": 111
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      7.575540354545975,
+      -11.320147134598802
+    ],
+    "plan_id": 112
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      5.647028240638877,
+      -11.947571414964017
+    ],
+    "plan_id": 113
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 114
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      13.075269293463334,
+      -1.0514513249724047
+    ],
+    "plan_id": 115
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      6.259239720382172,
+      -7.945454596761998
+    ],
+    "plan_id": 116
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      13.473435304709398,
+      -16.181667036676718
+    ],
+    "plan_id": 117
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      11.655104211531754,
+      -1.9946220845128764
+    ],
+    "plan_id": 118
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      9.988950614687939,
+      -7.65884094614338
+    ],
+    "plan_id": 119
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      3.6295575684536208,
+      -5.7396340465373505
+    ],
+    "plan_id": 120
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      5.427334939395195,
+      -15.979113455817263
+    ],
+    "plan_id": 121
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 122
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      11.881854127121763,
+      -9.371952656294198
+    ],
+    "plan_id": 123
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      5.727587265072802,
+      -15.674231761148132
+    ],
+    "plan_id": 124
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      17.980299129197615,
+      -2.110772594119581
+    ],
+    "plan_id": 125
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      4.837391913812603,
+      -4.982523468135518
+    ],
+    "plan_id": 126
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      11.533630207093857,
+      -11.528991931274671
+    ],
+    "plan_id": 127
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      12.204832738787653,
+      -13.0442541729184
+    ],
+    "plan_id": 128
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      15.561158838811247,
+      -15.26136378405376
+    ],
+    "plan_id": 129
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      9.938399122806691,
+      -15.536342340615215
+    ],
+    "plan_id": 130
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      17.75853008124582,
+      -0.7032807439520106
+    ],
+    "plan_id": 131
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      12.750072427320873,
+      -8.730950151056613
+    ],
+    "plan_id": 132
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      11.062065195976366,
+      -3.8360717567741798
+    ],
+    "plan_id": 133
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      5.506734281772823,
+      -2.285687774502142
+    ],
+    "plan_id": 134
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      13.372980576632116,
+      -0.06840866266259127
+    ],
+    "plan_id": 135
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      17.642032089123152,
+      -3.67048123589829
+    ],
+    "plan_id": 136
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      5.0457616157142064,
+      -15.524697229029865
+    ],
+    "plan_id": 137
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 138
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      16.412033726196245,
+      -16.160590042764504
+    ],
+    "plan_id": 139
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      0.5744162555343106,
+      -5.08551730361787
+    ],
+    "plan_id": 140
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      5.310630926730024,
+      -2.6908328120583977
+    ],
+    "plan_id": 141
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      11.542717895817933,
+      -6.787159929491173
+    ],
+    "plan_id": 142
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      4.02788194356619,
+      -10.788196343608753
+    ],
+    "plan_id": 143
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      12.573754105209298,
+      -11.185125451947954
+    ],
+    "plan_id": 144
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      5.644452061690104,
+      -5.306943955209636
+    ],
+    "plan_id": 145
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 146
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      14.388932517680194,
+      -14.769809309864213
+    ],
+    "plan_id": 147
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      6.6296031917973615,
+      -16.17488633264915
+    ],
+    "plan_id": 148
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      5.413291093193587,
+      -7.680200508862461
+    ],
+    "plan_id": 149
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      5.091149274297726,
+      -14.86335237772818
+    ],
+    "plan_id": 150
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      6.394809921853704,
+      -16.919113602005552
+    ],
+    "plan_id": 151
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      9.757008289512148,
+      -13.036086128857171
+    ],
+    "plan_id": 152
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      11.582870951340716,
+      -16.087969537712848
+    ],
+    "plan_id": 153
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 154
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      3.285207774948674,
+      -12.373342839783628
+    ],
+    "plan_id": 155
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      6.2423279407119034,
+      -3.0880115617652333
+    ],
+    "plan_id": 156
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      4.896316256835416,
+      -7.432446441560966
+    ],
+    "plan_id": 157
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      11.325936952835828,
+      -10.853054981797573
+    ],
+    "plan_id": 158
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      12.044837333365319,
+      -3.763021879089475
+    ],
+    "plan_id": 159
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      13.67707010354739,
+      -13.205021465428926
+    ],
+    "plan_id": 160
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      9.206956263796528,
+      -11.406373756454379
+    ],
+    "plan_id": 161
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 162
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      8.077905067695836,
+      -17.627462766979466
+    ],
+    "plan_id": 163
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      9.874767696050444,
+      -5.959652306057517
+    ],
+    "plan_id": 164
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      3.8809694328846027,
+      -9.704443132086313
+    ],
+    "plan_id": 165
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      9.532104037934065,
+      -9.112097357202048
+    ],
+    "plan_id": 166
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      16.36801342299288,
+      -14.897384749367651
+    ],
+    "plan_id": 167
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      10.035452089795998,
+      -7.0689004555951165
+    ],
+    "plan_id": 168
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      15.804406038381709,
+      -12.747317408261104
+    ],
+    "plan_id": 169
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 170
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      2.2554248359104796,
+      -10.914102603694731
+    ],
+    "plan_id": 171
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      13.304448959822526,
+      -13.301209516832586
+    ],
+    "plan_id": 172
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      3.935841819702266,
+      -10.692411762777194
+    ],
+    "plan_id": 173
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      15.264476774713959,
+      -7.088501809389998
+    ],
+    "plan_id": 174
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      14.568141665116723,
+      -1.8312214690501776
+    ],
+    "plan_id": 175
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      1.5637648689344483,
+      -9.022113354784087
+    ],
+    "plan_id": 176
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      12.476961471201516,
+      -13.99038892114533
+    ],
+    "plan_id": 177
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 178
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      6.790264009807466,
+      -15.59631035121619
+    ],
+    "plan_id": 179
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      2.3954039596352388,
+      -7.299137456381809
+    ],
+    "plan_id": 180
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      14.185491453151934,
+      -10.313138606856715
+    ],
+    "plan_id": 181
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      3.943530868627917,
+      -4.509531523415985
+    ],
+    "plan_id": 182
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      2.071365230735264,
+      -7.321663127656739
+    ],
+    "plan_id": 183
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      15.975801822768016,
+      -12.984050292723373
+    ],
+    "plan_id": 184
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      0.7283829049296944,
+      -17.79055235470944
+    ],
+    "plan_id": 185
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 186
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      16.190232025432888,
+      -2.7427244529094352
+    ],
+    "plan_id": 187
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      2.6195969630864484,
+      -2.6514039473079585
+    ],
+    "plan_id": 188
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      13.838639240407918,
+      -1.862350987484053
+    ],
+    "plan_id": 189
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      8.761208652660402,
+      -1.0671091600106095
+    ],
+    "plan_id": 190
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      6.931870832629562,
+      -13.52448489185951
+    ],
+    "plan_id": 191
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      7.527349047613675,
+      -13.877714791893371
+    ],
+    "plan_id": 192
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      15.504675215343399,
+      -14.90478476835384
+    ],
+    "plan_id": 193
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      5.643041344757569,
+      -14.394748934524525
+    ],
+    "plan_id": 194
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      9.70115528423906,
+      -6.996853383153489
+    ],
+    "plan_id": 195
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      5.286020733488499,
+      -16.57724539026523
+    ],
+    "plan_id": 196
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      14.74778951275893,
+      -14.39781134312052
+    ],
+    "plan_id": 197
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      5.241660813944323,
+      -14.133265173295527
+    ],
+    "plan_id": 198
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      14.846114816944473,
+      -16.435017281642423
+    ],
+    "plan_id": 199
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      0.08455341929434601,
+      -11.78631911670509
+    ],
+    "plan_id": 200
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      15.758638944545611,
+      -17.810229368471145
+    ],
+    "plan_id": 201
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 202
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      5.761052555404144,
+      -16.112139983824406
+    ],
+    "plan_id": 203
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      16.2392347105393,
+      -12.462408607616746
+    ],
+    "plan_id": 204
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      0.8551174745389583,
+      -2.757225462007849
+    ],
+    "plan_id": 205
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      12.841381231285817,
+      -16.020819593035554
+    ],
+    "plan_id": 206
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      6.158534431982013,
+      -7.1209413520217275
+    ],
+    "plan_id": 207
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      15.302727262542241,
+      -11.94197429716324
+    ],
+    "plan_id": 208
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      4.233980289079942,
+      -14.105528394208159
+    ],
+    "plan_id": 209
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      12.49732177269142,
+      -13.640664753728055
+    ],
+    "plan_id": 210
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      7.130157240414217,
+      -3.542816757152705
+    ],
+    "plan_id": 211
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      2.036674752033448,
+      -9.596947956772688
+    ],
+    "plan_id": 212
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      6.17669131966621,
+      -8.998213857782963
+    ],
+    "plan_id": 213
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      2.483050606176245,
+      -11.740783612963552
+    ],
+    "plan_id": 214
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      6.373680456312736,
+      -1.5830002315724343
+    ],
+    "plan_id": 215
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      11.152327404549972,
+      -2.9966707213110872
+    ],
+    "plan_id": 216
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      10.40099975888447,
+      -6.567129884801414
+    ],
+    "plan_id": 217
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      11.936482953954645,
+      -6.573568864094428
+    ],
+    "plan_id": 218
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      12.833580693571392,
+      -8.461688351908002
+    ],
+    "plan_id": 219
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      7.458291680380254,
+      -2.1728616426429
+    ],
+    "plan_id": 220
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      7.91512633688495,
+      -9.858937699732039
+    ],
+    "plan_id": 221
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      0.64129644492783,
+      -5.131654360933192
+    ],
+    "plan_id": 222
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      8.762183165862023,
+      -14.00854769128978
+    ],
+    "plan_id": 223
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      14.353043745135572,
+      -16.94106473532753
+    ],
+    "plan_id": 224
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      4.3952049490549365,
+      -12.022059822070153
+    ],
+    "plan_id": 225
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      16.989173995917785,
+      -7.936641105844604
+    ],
+    "plan_id": 226
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      15.589311896437309,
+      -1.9125012039073397
+    ],
+    "plan_id": 227
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      14.057466085017916,
+      -17.389045751005092
+    ],
+    "plan_id": 228
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      6.917580439570939,
+      -9.281544302778824
+    ],
+    "plan_id": 229
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      10.42095783405605,
+      -11.73512651147862
+    ],
+    "plan_id": 230
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      11.06567320832968,
+      -6.734992075528652
+    ],
+    "plan_id": 231
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      9.747476427638734,
+      -1.8690390763797637
+    ],
+    "plan_id": 232
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      12.569732133261741,
+      -0.5548952860516252
+    ],
+    "plan_id": 233
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      17.491516212151044,
+      -2.7284710177393485
+    ],
+    "plan_id": 234
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      3.889770509853023,
+      -6.855677483802442
+    ],
+    "plan_id": 235
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      12.610581735501153,
+      -14.805720449202514
+    ],
+    "plan_id": 236
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      11.581870282417714,
+      -9.307032846587889
+    ],
+    "plan_id": 237
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      13.044613482413338,
+      -13.83787151180225
+    ],
+    "plan_id": 238
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      6.30715277436297,
+      -14.33988827544542
+    ],
+    "plan_id": 239
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      13.707526656678045,
+      -6.8844611815971675
+    ],
+    "plan_id": 240
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      17.679515259991007,
+      -4.641351718062953
+    ],
+    "plan_id": 241
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      15.579959602667032,
+      -11.606429130424322
+    ],
+    "plan_id": 242
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      16.08765482097168,
+      -9.062248867721445
+    ],
+    "plan_id": 243
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      9.22538685222546,
+      -15.862655807305874
+    ],
+    "plan_id": 244
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      16.390767056424927,
+      -9.371641522545453
+    ],
+    "plan_id": 245
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      7.477705440887707,
+      -11.769449758662283
+    ],
+    "plan_id": 246
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      10.210200206522737,
+      -3.893558035069514
+    ],
+    "plan_id": 247
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      15.713927213069208,
+      -8.804116503974738
+    ],
+    "plan_id": 248
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      4.330146164536163,
+      -4.949036281194479
+    ],
+    "plan_id": 249
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 250
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      15.799108803626522,
+      -17.8476199742041
+    ],
+    "plan_id": 251
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      0.5543008530531603,
+      -11.539360487757499
+    ],
+    "plan_id": 252
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      4.212780087611479,
+      -0.6945409807381928
+    ],
+    "plan_id": 253
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      4.592717579890273,
+      -16.70675320999288
+    ],
+    "plan_id": 254
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      2.472714247998683,
+      -5.168812237111954
+    ],
+    "plan_id": 255
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      5.974738088192598,
+      -10.771239508327616
+    ],
+    "plan_id": 256
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      8.37694074719433,
+      -3.49763286770278
+    ],
+    "plan_id": 257
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 258
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      4.932411903294447,
+      -8.087468307423833
+    ],
+    "plan_id": 259
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      16.99511990731596,
+      -16.254357552036566
+    ],
+    "plan_id": 260
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      16.238665272107994,
+      -17.915649035899786
+    ],
+    "plan_id": 261
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      2.6985059858804936,
+      -17.365237843937784
+    ],
+    "plan_id": 262
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      17.695133434206934,
+      -7.049173905896229
+    ],
+    "plan_id": 263
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      11.470113747852391,
+      -7.574771447550749
+    ],
+    "plan_id": 264
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      12.552703910977975,
+      -10.00047085480185
+    ],
+    "plan_id": 265
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 266
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      13.187787016459469,
+      -8.679757545813242
+    ],
+    "plan_id": 267
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      7.124133012569635,
+      -7.743473821018149
+    ],
+    "plan_id": 268
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      15.361015024645726,
+      -8.825187203523791
+    ],
+    "plan_id": 269
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      5.385844995738779,
+      -4.929133645777084
+    ],
+    "plan_id": 270
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      0.015910451124220293,
+      -3.5338260519733247
+    ],
+    "plan_id": 271
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      0.4832161158229582,
+      -12.737104659525036
+    ],
+    "plan_id": 272
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      0.03299774200270322,
+      -4.582641724937485
+    ],
+    "plan_id": 273
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 274
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      1.3625967985864496,
+      -13.437193539425017
+    ],
+    "plan_id": 275
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      6.969412838013697,
+      -13.546597214639291
+    ],
+    "plan_id": 276
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      5.139402624158053,
+      -4.7348361208565795
+    ],
+    "plan_id": 277
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      17.557017993823614,
+      -3.4245438912887494
+    ],
+    "plan_id": 278
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      6.924780050109218,
+      -4.822176505515168
+    ],
+    "plan_id": 279
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      7.622728379818657,
+      -3.5799541792608096
+    ],
+    "plan_id": 280
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      17.63006818003792,
+      -5.142917156807453
+    ],
+    "plan_id": 281
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      13.904389616329334,
+      -15.301837041391614
+    ],
+    "plan_id": 282
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      2.336058417792959,
+      -16.199782879175398
+    ],
+    "plan_id": 283
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      15.595764908324595,
+      -11.075044252144975
+    ],
+    "plan_id": 284
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      13.281624408221152,
+      -2.7111024412748232
+    ],
+    "plan_id": 285
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      17.98168073159366,
+      -16.858214061085988
+    ],
+    "plan_id": 286
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      7.2046137893774365,
+      -13.77060398460541
+    ],
+    "plan_id": 287
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      15.865106608213491,
+      -0.4826194879641683
+    ],
+    "plan_id": 288
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      6.249840765895698,
+      -13.336474843069837
+    ],
+    "plan_id": 289
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      15.192351734119448,
+      -15.421219996382781
+    ],
+    "plan_id": 290
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      5.141161345923706,
+      -11.3552145993536
+    ],
+    "plan_id": 291
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      16.812002724374672,
+      -16.61258762608633
+    ],
+    "plan_id": 292
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      4.736471771658031,
+      -12.541813687467439
+    ],
+    "plan_id": 293
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      16.335683005084974,
+      -8.087307918773512
+    ],
+    "plan_id": 294
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      13.50743293638993,
+      -8.135658703010117
+    ],
+    "plan_id": 295
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      1.9593465126818022,
+      -11.818044775698038
+    ],
+    "plan_id": 296
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      9.658238752942578,
+      -11.953816644853177
+    ],
+    "plan_id": 297
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      13.04393958139333,
+      -3.7753616511184482
+    ],
+    "plan_id": 298
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      9.781363882733299,
+      -17.905691693959994
+    ],
+    "plan_id": 299
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      16.610808042684116,
+      -8.388942549660971
+    ],
+    "plan_id": 300
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      3.93905746611309,
+      -5.389404130206444
+    ],
+    "plan_id": 301
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      14.094001449901086,
+      -11.56517453799761
+    ],
+    "plan_id": 302
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      1.2366224322160224,
+      -9.716971109190935
+    ],
+    "plan_id": 303
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      11.866340006030795,
+      -12.622668087397747
+    ],
+    "plan_id": 304
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      7.994029055111,
+      -1.1845657617123493
+    ],
+    "plan_id": 305
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 306
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      3.2672244060648183,
+      -11.368478867494037
+    ],
+    "plan_id": 307
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      16.55979597523418,
+      -2.359343979137714
+    ],
+    "plan_id": 308
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      15.194097441274566,
+      -16.54437889342285
+    ],
+    "plan_id": 309
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      15.407919888478425,
+      -9.525453258303088
+    ],
+    "plan_id": 310
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      2.2157594228253674,
+      -0.7809280077271517
+    ],
+    "plan_id": 311
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      8.76917193178202,
+      -6.752282884464824
+    ],
+    "plan_id": 312
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      17.862761795450496,
+      -14.676177725864695
+    ],
+    "plan_id": 313
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 314
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      1.256569847937568,
+      -8.041440825328626
+    ],
+    "plan_id": 315
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      3.5960471545470263,
+      -15.67941666168807
+    ],
+    "plan_id": 316
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      2.9381743741949924,
+      -5.725628399178168
+    ],
+    "plan_id": 317
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      2.1541121181281024,
+      -11.93369876901932
+    ],
+    "plan_id": 318
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      10.524057530477172,
+      -1.4224120741036792
+    ],
+    "plan_id": 319
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      9.285352757900565,
+      -16.316131967008612
+    ],
+    "plan_id": 320
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      1.9253192319123438,
+      -7.057067920973001
+    ],
+    "plan_id": 321
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      15.546905952591308,
+      -4.461004457848068
+    ],
+    "plan_id": 322
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      1.0452149175107295,
+      -6.183070364138793
+    ],
+    "plan_id": 323
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      2.6983439713356416,
+      -4.9760413194268445
+    ],
+    "plan_id": 324
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      9.223344779557284,
+      -14.805496658295901
+    ],
+    "plan_id": 325
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      6.312878278199798,
+      -8.896266217955922
+    ],
+    "plan_id": 326
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      14.386899798398224,
+      -10.700774551004503
+    ],
+    "plan_id": 327
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      14.362562739120666,
+      -14.662268825839504
+    ],
+    "plan_id": 328
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      12.014466819491336,
+      -8.315347216516745
+    ],
+    "plan_id": 329
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      14.764999821091934,
+      -3.068350149030607
+    ],
+    "plan_id": 330
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      3.561126928556541,
+      -2.383038994442215
+    ],
+    "plan_id": 331
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      6.34267390549013,
+      -3.148557962963766
+    ],
+    "plan_id": 332
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      4.494523588447789,
+      -12.632836298567714
+    ],
+    "plan_id": 333
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      6.0093610828422435,
+      -3.6784897932261202
+    ],
+    "plan_id": 334
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      1.3352592961801362,
+      -2.8720318282152952
+    ],
+    "plan_id": 335
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      4.122394533710693,
+      -3.6777727773781663
+    ],
+    "plan_id": 336
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      16.592036253640764,
+      -12.720449593737658
+    ],
+    "plan_id": 337
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      5.029084798524088,
+      -1.3815073156103814
+    ],
+    "plan_id": 338
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      10.724632622753449,
+      -11.545444119005328
+    ],
+    "plan_id": 339
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      8.573769931476782,
+      -3.970751558378499
+    ],
+    "plan_id": 340
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      3.6652122884409177,
+      -5.28563343589669
+    ],
+    "plan_id": 341
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      9.803744709869777,
+      -0.5539576149821812
+    ],
+    "plan_id": 342
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      7.864978082892494,
+      -15.72717991597912
+    ],
+    "plan_id": 343
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      7.4585737700814025,
+      -17.39556412419139
+    ],
+    "plan_id": 344
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      13.622565660539587,
+      -8.400856190867856
+    ],
+    "plan_id": 345
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 346
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      0.8725183980281495,
+      -11.96322825149751
+    ],
+    "plan_id": 347
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      2.31898244775394,
+      -2.021251366646668
+    ],
+    "plan_id": 348
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      11.631626730954482,
+      -4.337123076717624
+    ],
+    "plan_id": 349
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      4.139983604434683,
+      -3.273888920736029
+    ],
+    "plan_id": 350
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      8.408165914802552,
+      -14.927782145960297
+    ],
+    "plan_id": 351
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      6.6676092068105195,
+      -9.263065472870512
+    ],
+    "plan_id": 352
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      0.779457642842865,
+      -12.28025040463572
+    ],
+    "plan_id": 353
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 354
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      12.61853954605104,
+      -4.809102067529031
+    ],
+    "plan_id": 355
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      3.637468269660463,
+      -13.078814595504399
+    ],
+    "plan_id": 356
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      17.743455417807933,
+      -3.420217494202207
+    ],
+    "plan_id": 357
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      11.635517140919289,
+      -3.644312470626037
+    ],
+    "plan_id": 358
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      1.3839542713287665,
+      -8.202991133658362
+    ],
+    "plan_id": 359
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      7.4133037655965754,
+      -0.2850725636581153
+    ],
+    "plan_id": 360
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      4.476045375480396,
+      -10.475074440543676
+    ],
+    "plan_id": 361
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 362
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      15.688184320977802,
+      -14.370434771412341
+    ],
+    "plan_id": 363
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      0.7929672893190813,
+      -14.138876287444024
+    ],
+    "plan_id": 364
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      6.365943381943476,
+      -1.697330300974567
+    ],
+    "plan_id": 365
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      12.848201468413308,
+      -17.62456210452721
+    ],
+    "plan_id": 366
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      6.88609491125648,
+      -3.1715452903575514
+    ],
+    "plan_id": 367
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      13.74045152603266,
+      -4.229580689399125
+    ],
+    "plan_id": 368
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      2.756108527405516,
+      -2.009228165645373
+    ],
+    "plan_id": 369
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 370
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      5.293225262650722,
+      -13.12835825755024
+    ],
+    "plan_id": 371
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      7.09161707665422,
+      -5.295008821501552
+    ],
+    "plan_id": 372
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      6.464469343406444,
+      -1.2004870824008833
+    ],
+    "plan_id": 373
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      15.134770464832506,
+      -12.688995553649598
+    ],
+    "plan_id": 374
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      3.815718601032108,
+      -0.5795386647906966
+    ],
+    "plan_id": 375
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      6.422435777755506,
+      -7.291940635189844
+    ],
+    "plan_id": 376
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      7.555934420380801,
+      -0.07286491603240464
+    ],
+    "plan_id": 377
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      11.544520319061236,
+      -7.303755500010103
+    ],
+    "plan_id": 378
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      5.099701875295791,
+      -3.6641713601229284
+    ],
+    "plan_id": 379
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      8.333973690674643,
+      -12.065135502305559
+    ],
+    "plan_id": 380
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      2.447893908034364,
+      -11.687306920391887
+    ],
+    "plan_id": 381
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      7.154796727822164,
+      -17.569247330622062
+    ],
+    "plan_id": 382
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      7.803246904140782,
+      -7.288554722443537
+    ],
+    "plan_id": 383
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      11.489847843806466,
+      -17.274675271385206
+    ],
+    "plan_id": 384
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      9.22766609132036,
+      -10.057288469922312
+    ],
+    "plan_id": 385
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      1.8967771073125235,
+      -17.233651968642874
+    ],
+    "plan_id": 386
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      4.46173267169307,
+      -14.434615718461693
+    ],
+    "plan_id": 387
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      16.23794751780061,
+      -1.782288606773207
+    ],
+    "plan_id": 388
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      15.574798034518306,
+      -16.47287050282257
+    ],
+    "plan_id": 389
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      5.430281439274271,
+      -15.174946710389147
+    ],
+    "plan_id": 390
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      15.081648507521345,
+      -7.079187181399483
+    ],
+    "plan_id": 391
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      6.894196050110544,
+      -6.382873810365256
+    ],
+    "plan_id": 392
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      7.818066083751086,
+      -11.606740628389886
+    ],
+    "plan_id": 393
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      7.4349203111238715,
+      -1.7570852501721177
+    ],
+    "plan_id": 394
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      6.918042305733508,
+      -0.5391227488963004
+    ],
+    "plan_id": 395
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      10.561199413601663,
+      -17.01139860153465
+    ],
+    "plan_id": 396
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      3.4748682099908557,
+      -16.79297037150773
+    ],
+    "plan_id": 397
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      5.125031021577651,
+      -6.486978842659937
+    ],
+    "plan_id": 398
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      11.293411478020154,
+      -12.202898096867244
+    ],
+    "plan_id": 399
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      5.878651396369911,
+      -16.995493811274137
+    ],
+    "plan_id": 400
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      9.992493848831506,
+      -14.517567735576282
+    ],
+    "plan_id": 401
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      10.846578339252924,
+      -0.89909975321887
+    ],
+    "plan_id": 402
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 2,
+    "target_deg": [
+      6.503481258788417,
+      -15.950335522866013
+    ],
+    "plan_id": 403
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      14.913545588645553,
+      -0.46769818272011676
+    ],
+    "plan_id": 404
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      10.776214073349172,
+      -10.96080985949969
+    ],
+    "plan_id": 405
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 5,
+    "target_deg": [
+      16.58603553215893,
+      -6.275203976127983
+    ],
+    "plan_id": 406
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      3.44166622401528,
+      -17.77028792376945
+    ],
+    "plan_id": 407
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      7.319997493586225,
+      -15.117806176180316
+    ],
+    "plan_id": 408
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      4.179875248284616,
+      -1.0066822376397582
+    ],
+    "plan_id": 409
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 410
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      7.555944378341556,
+      -10.000121637811437
+    ],
+    "plan_id": 411
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      15.074221285692472,
+      -14.26845857955
+    ],
+    "plan_id": 412
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      6.999253808217562,
+      -8.914922202841591
+    ],
+    "plan_id": 413
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      4.312718865885284,
+      -0.8583521007953756
+    ],
+    "plan_id": 414
+  },
+  {
+    "kind": "stim",
+    "hw": 73,
+    "ntrode": 74,
+    "intan_channel": "C-009",
+    "vt_measure_id": 124,
+    "vt_folder": "P1_124",
+    "vt_source": "vt_4",
+    "gold_finger_id": 102,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      12.282677939140903,
+      -12.44662813563562
+    ],
+    "plan_id": 415
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      9.866857916341251,
+      -6.837574659512901
+    ],
+    "plan_id": 416
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      3.954174366342389,
+      -5.992962569142623
+    ],
+    "plan_id": 417
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 418
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      13.26782632825281,
+      -14.323414339245879
+    ],
+    "plan_id": 419
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      7.96366178133822,
+      -10.74229800422065
+    ],
+    "plan_id": 420
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      1.585645469505177,
+      -0.7160129719038792
+    ],
+    "plan_id": 421
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 4,
+    "target_deg": [
+      1.7398741436849166,
+      -6.076990244893967
+    ],
+    "plan_id": 422
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      7.295558013563939,
+      -9.504251114435542
+    ],
+    "plan_id": 423
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      4.00291118291082,
+      -0.675165872230636
+    ],
+    "plan_id": 424
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      12.577447962043305,
+      -5.937879977839943
+    ],
+    "plan_id": 425
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      2.3386789698171513,
+      -12.538083842964653
+    ],
+    "plan_id": 426
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      7.068043973687966,
+      -7.428818147152471
+    ],
+    "plan_id": 427
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      17.202931680372323,
+      -1.3822843666917706
+    ],
+    "plan_id": 428
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      2.2092204959159387,
+      -5.969194367650278
+    ],
+    "plan_id": 429
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      17.472587426622873,
+      -8.737725957381906
+    ],
+    "plan_id": 430
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      5.483631664845273,
+      -1.8076059990270714
+    ],
+    "plan_id": 431
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      17.30752976926353,
+      -13.351835677631726
+    ],
+    "plan_id": 432
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      10.63324039601741,
+      -12.329706423816127
+    ],
+    "plan_id": 433
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 434
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      0.0533298027321516,
+      -16.893057992943714
+    ],
+    "plan_id": 435
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      5.558747318979836,
+      -8.671829275755517
+    ],
+    "plan_id": 436
+  },
+  {
+    "kind": "stim",
+    "hw": 118,
+    "ntrode": 119,
+    "intan_channel": "D-022",
+    "vt_measure_id": 107,
+    "vt_folder": "P1_107",
+    "vt_source": "vt_4",
+    "gold_finger_id": 75,
+    "emc600mV_uA": 35,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      13.9077394169768,
+      -11.443543079718182
+    ],
+    "plan_id": 437
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      12.913850549441014,
+      -8.558686411895842
+    ],
+    "plan_id": 438
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      4.989088190159359,
+      -9.37619015640434
+    ],
+    "plan_id": 439
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      5.05683676717116,
+      -10.375294831705297
+    ],
+    "plan_id": 440
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      10.314688902504706,
+      -15.341190820692823
+    ],
+    "plan_id": 441
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      8.95127793302066,
+      -14.715069481071971
+    ],
+    "plan_id": 442
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      6.91605246122095,
+      -17.106274939535353
+    ],
+    "plan_id": 443
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      14.882169297326582,
+      -5.745116781069463
+    ],
+    "plan_id": 444
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      13.302147300030365,
+      -14.77619873761947
+    ],
+    "plan_id": 445
+  },
+  {
+    "kind": "stim",
+    "hw": 77,
+    "ntrode": 78,
+    "intan_channel": "C-013",
+    "vt_measure_id": 108,
+    "vt_folder": "P1_108",
+    "vt_source": "vt_4",
+    "gold_finger_id": 118,
+    "emc600mV_uA": 46,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 1,
+    "target_deg": [
+      7.131603438268751,
+      -14.900345253547737
+    ],
+    "plan_id": 446
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      16.32926836816087,
+      -16.435525742709302
+    ],
+    "plan_id": 447
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      6.196866187326524,
+      -9.676665738752986
+    ],
+    "plan_id": 448
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 4,
+    "target_deg": [
+      14.488821556006178,
+      -17.85045893060171
+    ],
+    "plan_id": 449
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 450
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 4,
+    "target_deg": [
+      17.409601193456364,
+      -4.7294454937878445
+    ],
+    "plan_id": 451
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      1.3020526432301356,
+      -6.908039387410518
+    ],
+    "plan_id": 452
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      15.139223270458494,
+      -6.976650527152286
+    ],
+    "plan_id": 453
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      0.4054711403266775,
+      -9.86412338253514
+    ],
+    "plan_id": 454
+  },
+  {
+    "kind": "stim",
+    "hw": 72,
+    "ntrode": 73,
+    "intan_channel": "C-008",
+    "vt_measure_id": 128,
+    "vt_folder": "P1_128",
+    "vt_source": "vt_4",
+    "gold_finger_id": 98,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 2,
+    "target_deg": [
+      13.740640162234275,
+      -17.93004484143567
+    ],
+    "plan_id": 455
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      11.938174678948702,
+      -9.167057988472399
+    ],
+    "plan_id": 456
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      2.8884612769280853,
+      -14.20028982594387
+    ],
+    "plan_id": 457
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      6.931394053080827,
+      -5.900777358631041
+    ],
+    "plan_id": 458
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      2.8393432211244214,
+      -4.375177459436939
+    ],
+    "plan_id": 459
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 2,
+    "target_deg": [
+      4.147140823355572,
+      -14.448726407279526
+    ],
+    "plan_id": 460
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      15.681512799914877,
+      -9.738350045767387
+    ],
+    "plan_id": 461
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      11.594057253645838,
+      -5.074986611798309
+    ],
+    "plan_id": 462
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      9.879405005856704,
+      -14.737947468146096
+    ],
+    "plan_id": 463
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 1,
+    "target_deg": [
+      4.5154843151726665,
+      -17.410771496082354
+    ],
+    "plan_id": 464
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      15.994421061265678,
+      -6.392581617806668
+    ],
+    "plan_id": 465
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      3.8642511500017016,
+      -16.04995040877818
+    ],
+    "plan_id": 466
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      10.996104192988346,
+      -6.4215294781726655
+    ],
+    "plan_id": 467
+  },
+  {
+    "kind": "stim",
+    "hw": 87,
+    "ntrode": 88,
+    "intan_channel": "C-023",
+    "vt_measure_id": 126,
+    "vt_folder": "P1_126",
+    "vt_source": "vt_4",
+    "gold_finger_id": 100,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      0.37844392192326937,
+      -13.641051864591738
+    ],
+    "plan_id": 468
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      13.420998637625347,
+      -8.628791606328601
+    ],
+    "plan_id": 469
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 2,
+    "target_deg": [
+      1.6742119434431713,
+      -14.283165713682278
+    ],
+    "plan_id": 470
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      16.22735222470359,
+      -11.450091656725549
+    ],
+    "plan_id": 471
+  },
+  {
+    "kind": "stim",
+    "hw": 78,
+    "ntrode": 79,
+    "intan_channel": "C-014",
+    "vt_measure_id": 104,
+    "vt_folder": "P1_104",
+    "vt_source": "vt_4",
+    "gold_finger_id": 122,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 1,
+    "target_deg": [
+      13.18313055440053,
+      -17.321027987208975
+    ],
+    "plan_id": 472
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      9.845785330478027,
+      -4.574759400010308
+    ],
+    "plan_id": 473
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 474
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      8.143961310299884,
+      -2.137846535512903
+    ],
+    "plan_id": 475
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      3.514760378343221,
+      -1.8259419719370307
+    ],
+    "plan_id": 476
+  },
+  {
+    "kind": "stim",
+    "hw": 86,
+    "ntrode": 87,
+    "intan_channel": "C-022",
+    "vt_measure_id": 122,
+    "vt_folder": "P1_122",
+    "vt_source": "vt_4",
+    "gold_finger_id": 104,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 3,
+    "target_deg": [
+      5.404194925994177,
+      -17.135118236132644
+    ],
+    "plan_id": 477
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      17.696890329145006,
+      -10.342470006791823
+    ],
+    "plan_id": 478
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 5,
+    "target_deg": [
+      4.100728938105903,
+      -3.289995439144228
+    ],
+    "plan_id": 479
+  },
+  {
+    "kind": "stim",
+    "hw": 114,
+    "ntrode": 115,
+    "intan_channel": "D-018",
+    "vt_measure_id": 117,
+    "vt_folder": "P1_117",
+    "vt_source": "vt_4",
+    "gold_finger_id": 85,
+    "emc600mV_uA": 43,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 1,
+    "target_deg": [
+      13.618041287880093,
+      -0.6733799545457231
+    ],
+    "plan_id": 480
+  },
+  {
+    "kind": "stim",
+    "hw": 115,
+    "ntrode": 116,
+    "intan_channel": "D-019",
+    "vt_measure_id": 113,
+    "vt_folder": "P1_113",
+    "vt_source": "vt_4",
+    "gold_finger_id": 81,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      12.583498790386823,
+      -7.190444217371489
+    ],
+    "plan_id": 481
+  },
+  {
+    "kind": "control",
+    "target_deg": [
+      0.20572565115821617,
+      -7.299554912289048
+    ],
+    "plan_id": 482
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 3,
+    "target_deg": [
+      10.103391323620112,
+      -1.2176417573990967
+    ],
+    "plan_id": 483
+  },
+  {
+    "kind": "stim",
+    "hw": 75,
+    "ntrode": 76,
+    "intan_channel": "C-011",
+    "vt_measure_id": 116,
+    "vt_folder": "P1_116",
+    "vt_source": "vt_4",
+    "gold_finger_id": 110,
+    "emc600mV_uA": 44,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 4,
+    "target_deg": [
+      0.1101125682429922,
+      -3.9131338442797823
+    ],
+    "plan_id": 484
+  },
+  {
+    "kind": "stim",
+    "hw": 111,
+    "ntrode": 112,
+    "intan_channel": "D-015",
+    "vt_measure_id": 127,
+    "vt_folder": "P1_127",
+    "vt_source": "vt_4",
+    "gold_finger_id": 95,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 3,
+    "target_deg": [
+      9.406788769195098,
+      -1.1476657065545837
+    ],
+    "plan_id": 485
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 1,
+    "target_deg": [
+      14.883622662202804,
+      -3.1834029924443374
+    ],
+    "plan_id": 486
+  },
+  {
+    "kind": "stim",
+    "hw": 109,
+    "ntrode": 110,
+    "intan_channel": "D-013",
+    "vt_measure_id": 119,
+    "vt_folder": "P1_119",
+    "vt_source": "vt_4",
+    "gold_finger_id": 87,
+    "emc600mV_uA": 45,
+    "max_stim_uA": 75,
+    "current_level_index": 4,
+    "current_uA": 59,
+    "repeat": 5,
+    "target_deg": [
+      7.464926578997874,
+      -7.748229367291065
+    ],
+    "plan_id": 487
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 2,
+    "current_uA": 26,
+    "repeat": 5,
+    "target_deg": [
+      4.963040287048576,
+      -13.81705637903168
+    ],
+    "plan_id": 488
+  },
+  {
+    "kind": "stim",
+    "hw": 76,
+    "ntrode": 77,
+    "intan_channel": "C-012",
+    "vt_measure_id": 112,
+    "vt_folder": "P1_112",
+    "vt_source": "vt_4",
+    "gold_finger_id": 114,
+    "emc600mV_uA": 49,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 3,
+    "target_deg": [
+      5.6143536693293505,
+      -1.685948943021284
+    ],
+    "plan_id": 489
+  },
+  {
+    "kind": "negative_control",
+    "plan_id": 490
+  },
+  {
+    "kind": "stim",
+    "hw": 82,
+    "ntrode": 83,
+    "intan_channel": "C-018",
+    "vt_measure_id": 106,
+    "vt_folder": "P1_106",
+    "vt_source": "vt_4",
+    "gold_finger_id": 120,
+    "emc600mV_uA": 51,
+    "max_stim_uA": 75,
+    "current_level_index": 1,
+    "current_uA": 10,
+    "repeat": 4,
+    "target_deg": [
+      0.5942032463638955,
+      -1.5389567305114618
+    ],
+    "plan_id": 491
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      10.452085032626702,
+      -11.51108765253227
+    ],
+    "plan_id": 492
+  },
+  {
+    "kind": "stim",
+    "hw": 110,
+    "ntrode": 111,
+    "intan_channel": "D-014",
+    "vt_measure_id": 123,
+    "vt_folder": "P1_123",
+    "vt_source": "vt_4",
+    "gold_finger_id": 91,
+    "emc600mV_uA": 54,
+    "max_stim_uA": 75,
+    "current_level_index": 3,
+    "current_uA": 43,
+    "repeat": 2,
+    "target_deg": [
+      0.5841597492733246,
+      -8.136696082409788
+    ],
+    "plan_id": 493
+  },
+  {
+    "kind": "stim",
+    "hw": 85,
+    "ntrode": 86,
+    "intan_channel": "C-021",
+    "vt_measure_id": 118,
+    "vt_folder": "P1_118",
+    "vt_source": "vt_4",
+    "gold_finger_id": 108,
+    "emc600mV_uA": 47,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 3,
+    "target_deg": [
+      15.802614433443695,
+      -5.140485385453243
+    ],
+    "plan_id": 494
+  },
+  {
+    "kind": "stim",
+    "hw": 108,
+    "ntrode": 109,
+    "intan_channel": "D-012",
+    "vt_measure_id": 115,
+    "vt_folder": "P1_115",
+    "vt_source": "vt_4",
+    "gold_finger_id": 83,
+    "emc600mV_uA": 55,
+    "max_stim_uA": 75,
+    "current_level_index": 5,
+    "current_uA": 75,
+    "repeat": 5,
+    "target_deg": [
+      10.281137132867023,
+      -5.053268061982688
+    ],
+    "plan_id": 495
+  }
+]

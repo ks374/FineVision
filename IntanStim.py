@@ -49,8 +49,8 @@ def channel_list(value):
 
 def make_plan(bank, seed, bounds, channels="A-000:A-031", repeats=2):
     """Build balanced controls; repeats=2 preserves the legacy schedule."""
-    if repeats not in (1, 2):
-        raise ValueError("repeats must be 1 or 2.")
+    if repeats not in (1, 2, 3):
+        raise ValueError("repeats must be 1, 2 or 3.")
     names = channel_list(channels)
     n = len(names)
     if n not in (16, 32, 64, 128):

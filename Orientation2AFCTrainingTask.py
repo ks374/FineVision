@@ -20,7 +20,8 @@ from DisplayCalibration import (
 from EyeDataLogger import GazeCsvWriter, STOP_TOKEN
 from EyeLinkInSessionCalibration import run_in_session_calibration
 from FineVision_Notebook import FineVision_Notebook
-from Json_manager import read_json
+from GazeTrackerRenderer import GazeTrackerRenderer
+from Json_manager import read_json, update_json
 from Orientation2AFCTrainingLogic import (
     STAGE_OPTIONS,
     choice_accuracy_counts,
@@ -31,7 +32,6 @@ from Orientation2AFCTrainingLogic import (
 )
 from SaccadeTask import (
     EYE_TRACKER_RATE_HZ,
-    IS_SIMULATING as SACCADE_IS_SIMULATING,
     MONITOR_ID_CONTROL,
     MONITOR_ID_SUBJECT,
     SaccadeTask,
@@ -41,13 +41,17 @@ from SaccadeTask import (
 from eyetracker import create_tracker_runtime
 
 
-IS_SIMULATING = SACCADE_IS_SIMULATING
+IS_SIMULATING = False
 TEACHING_FEEDBACK_DURATION_S = 2.0
 INCORRECT_CHOICE_HOLD_S = 0.050
+ERROR_FEEDBACK_WIDTH_DEG = 6.0
+ERROR_FEEDBACK_DURATION_S = 0.5
+LOG_SCHEMA_VERSION = 2
 
 
 DEFAULT_PARAMS = {
     "Subject ID": "Monkey_I18",
+    "Simulate Gaze (Mouse)": bool(IS_SIMULATING),
     "Training Stage": STAGE_OPTIONS.copy(),
     "Random Seed": 20260803,
     "Trials per Block (N)": 40,
@@ -102,6 +106,7 @@ PARAMETER_GROUPS = {
     "Session / Training": [
         "Subject ID",
         "Training Stage",
+        "Simulate Gaze (Mouse)",
         "Random Seed",
         "Trials per Block (N)",
         "Show Post-Trial Teaching Feedback",
@@ -175,6 +180,8 @@ TIME_FIELDS = [
     "Time_TargetEnter",
     "Time_ChoiceCommitted",
     "Time_ChoiceOff",
+    "Time_ErrorFeedbackOn",
+    "Time_ErrorFeedbackOff",
     "Time_FeedbackOn",
     "Time_FeedbackOff",
     "Time_Reward",
@@ -194,6 +201,8 @@ TRIAL_LOG_FIELDS = [
     "Block_Reward_Delivered",
     "Status",
     "Training_Stage",
+    "Tracker_Mode",
+    "Log_Schema_Version",
     "Orientation",
     "Orientation_Source",
     "Correct_Target",
@@ -238,6 +247,7 @@ TRIAL_LOG_FIELDS = [
     "Target_Point_Radius_deg",
     "Choice_Dot_Center_Distance_deg",
     "Choice_Target_Style",
+    "Choice_Target_Protocol",
     "Target_Window_Radius_deg",
     "Choice_Target_Brightness_Level",
     "Choice_Target_Target_Luminance_cd_m2",
@@ -389,7 +399,7 @@ def _validate_params(params):
     ):
         raise ValueError(
             "Choice Dot Center Distance (deg) must be greater than twice "
-            "Target Point Radius (deg), so each Stage 3 dot pair remains "
+            "Target Point Radius (deg), so each choice dot pair remains "
             "separate."
         )
     if (
@@ -398,7 +408,7 @@ def _validate_params(params):
         > float(params["Target Window Radius (deg)"])
     ):
         raise ValueError(
-            "The Stage 3 paired-dot choice must fit inside its target window."
+            "The paired-dot choice must fit inside its target window."
         )
 
 
@@ -432,6 +442,7 @@ class Orientation2AFCTrainingTask(SaccadeTask):
     """Maintain fixation during the cue, then report with a saccade."""
 
     stage_options = STAGE_OPTIONS
+    paired_dot_choice_stages = (3, 4)
     task_display_name = "Orientation 2AFC Training Task"
     mapping_description = (
         "Horizontal dot pair -> Right; Vertical dot pair -> Up"
@@ -455,6 +466,8 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             "Block_End",
             "Block_Reward_Length_ms",
             "Training_Stage",
+            "Tracker_Mode",
+            "Log_Schema_Version",
             "Orientation",
             "Orientation_Source",
             "Correct_Target",
@@ -493,6 +506,7 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             "Up_Target_Pos_Y_deg",
             "Choice_Dot_Center_Distance_deg",
             "Choice_Target_Style",
+            "Choice_Target_Protocol",
             "Target_Window_Radius_deg",
             "Target_Point_Radius_deg",
             "Choice_Target_Brightness_Level",
@@ -528,6 +542,8 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             "Time_FixationPointOff": "FIX_OFF",
             "Time_ChoiceOn": "CHOICE_ON",
             "Time_ChoiceOff": "CHOICE_OFF",
+            "Time_ErrorFeedbackOn": "ERROR_FEEDBACK_ON",
+            "Time_ErrorFeedbackOff": "ERROR_FEEDBACK_OFF",
             "Time_FeedbackOn": "FEEDBACK_ON",
             "Time_FeedbackOff": "FEEDBACK_OFF",
         }.get(field)
@@ -963,6 +979,29 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             lineWidth=2,
         )
 
+        # Match the electrical-saccade feedback polygon and visual-angle size.
+        half_angle = math.tan(math.radians(ERROR_FEEDBACK_WIDTH_DEG / 2.0))
+        half_width = (
+            half_angle * self.viewing_distance_cm / self.monitor_width_cm * self.win_sub.size[0]
+        )
+        half_height = (
+            half_angle * self.viewing_distance_cm / self.monitor_height_cm * self.win_sub.size[1]
+        )
+        vertices = (
+            (-1, -.78), (-.78, -1), (0, -.22), (.78, -1), (1, -.78), (.22, 0),
+            (1, .78), (.78, 1), (0, .22), (-.78, 1), (-1, .78), (-.22, 0),
+        )
+        self.error_markers = [
+            visual.ShapeStim(
+                win, vertices=[(x * sx, y * sy) for x, y in vertices],
+                pos=(0, 0), units="pix", fillColor="red", lineColor=None, autoLog=False,
+            )
+            for win, sx, sy in (
+                (self.win_sub, half_width, half_height),
+                (self.win_ctl, half_width * self.scale_x, half_height * self.scale_y),
+            )
+        ]
+
     def _next_orientation(self):
         repeated_orientation = getattr(self, "_repeat_orientation", None)
         if repeated_orientation in ("Horizontal", "Vertical"):
@@ -1113,7 +1152,7 @@ class Orientation2AFCTrainingTask(SaccadeTask):
         target_padding = max(4.0, self.target_point_radius_px * 0.75)
         target_width = 2.0 * self.target_point_radius_px + 2.0 * target_padding
         target_height = target_width
-        if self.stage == 3:
+        if self.stage in self.paired_dot_choice_stages:
             arrangement = choice_target_arrangement(correct_target)
             if arrangement == "Horizontal":
                 target_width += self.choice_dot_distance_x_px
@@ -1253,7 +1292,7 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             wrong_opacity,
         )
         control_color = "green" if name == correct_target else "red"
-        if self.stage == 3:
+        if self.stage in self.paired_dot_choice_stages:
             positions = self._choice_dot_positions(name)
             for subject_dot, control_dot, (x_px, y_px) in zip(
                 self.target_pair_sub[name],
@@ -1323,11 +1362,15 @@ class Orientation2AFCTrainingTask(SaccadeTask):
         target_only=None,
         first_feedback=False,
         teaching_feedback=False,
+        error_feedback=False,
         allow_orientation_override=False,
     ):
         # Read gaze before drawing so a gaze-contingent simulated phosphene
         # uses the newest sample on every displayed frame.
         gaze = self.gaze_renderer.update()
+        if error_feedback:
+            for marker in self.error_markers:
+                marker.draw()
         cue_drawn = False
         if fix_visible:
             if self.use_visual_cue_as_fixation:
@@ -1390,6 +1433,8 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             "Block_Reward_Delivered": False,
             "Status": None,
             "Training_Stage": self.stage,
+            "Tracker_Mode": getattr(getattr(self, "tracker_backend", None), "mode", ""),
+            "Log_Schema_Version": LOG_SCHEMA_VERSION,
             "Orientation": orientation,
             "Orientation_Source": self._last_orientation_source,
             "Correct_Target": correct_target,
@@ -1448,7 +1493,12 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             "Target_Point_Radius_deg": self.target_point_radius_deg,
             "Choice_Dot_Center_Distance_deg": self.choice_dot_distance_deg,
             "Choice_Target_Style": (
-                "Paired_Dots" if self.stage == 3 else "Single_Dot"
+                "Paired_Dots"
+                if self.stage in self.paired_dot_choice_stages
+                else "Single_Dot"
+            ),
+            "Choice_Target_Protocol": (
+                "stage4_paired_dots_v1" if self.stage == 4 else ""
             ),
             "Target_Window_Radius_deg": self.target_window_radius_deg,
             "Choice_Target_Brightness_Level": (
@@ -1714,15 +1764,19 @@ class Orientation2AFCTrainingTask(SaccadeTask):
         )
 
     def _run_teaching_feedback(self, trial_data, after_first_flip=None):
-        """Replay the choice, running an optional action after its first flip."""
-        if not self._teaching_feedback_is_due(trial_data):
+        """Show the correct mapping, with a brief red cross for a wrong choice."""
+        incorrect = trial_data.get("Choice_Correct") is False
+        teaching_due = self._teaching_feedback_is_due(trial_data)
+        if not incorrect and not teaching_due:
             self._black_out_training(trial_data)
             if after_first_flip is not None:
                 after_first_flip()
             return False
 
-        selected_target = trial_data["Choice"]
-        selected_correctly = trial_data.get("Choice_Correct") is True
+        correct_target = trial_data["Correct_Target"]
+        duration = (
+            TEACHING_FEEDBACK_DURATION_S if teaching_due else ERROR_FEEDBACK_DURATION_S
+        )
 
         if trial_data["Time_FixOn"] is not None:
             self._schedule_flip_time(trial_data, "Time_FixationPointOff")
@@ -1731,23 +1785,32 @@ class Orientation2AFCTrainingTask(SaccadeTask):
         if trial_data["Time_ChoiceOn"] is not None:
             self._schedule_flip_time(trial_data, "Time_ChoiceOff")
         self._schedule_flip_time(trial_data, "Time_FeedbackOn")
-        trial_data["Teaching_Feedback_Shown"] = True
+        if incorrect:
+            self._schedule_flip_time(trial_data, "Time_ErrorFeedbackOn")
+        trial_data["Teaching_Feedback_Shown"] = teaching_due
 
         pause_requested = False
         first_frame_presented = False
         while (
             trial_data["Time_FeedbackOn"] is None
             or self.now() - trial_data["Time_FeedbackOn"]
-            < TEACHING_FEEDBACK_DURATION_S
+            < duration
         ):
+            show_cross = incorrect and (
+                trial_data["Time_FeedbackOn"] is None
+                or self.now() - trial_data["Time_FeedbackOn"] < ERROR_FEEDBACK_DURATION_S
+            )
+            if incorrect and not show_cross:
+                self._schedule_flip_time(trial_data, "Time_ErrorFeedbackOff")
             _, requested = self._present_training_frame(
                 cue_visible=True,
                 orientation=trial_data["Orientation"],
                 correct_target=trial_data["Correct_Target"],
                 targets_visible=True,
                 wrong_opacity=trial_data["Wrong_Target_Opacity"],
-                target_only=selected_target,
-                teaching_feedback=selected_correctly,
+                target_only=correct_target,
+                teaching_feedback=True,
+                error_feedback=show_cross,
             )
             pause_requested = pause_requested or requested
             if not first_frame_presented:
@@ -1755,6 +1818,8 @@ class Orientation2AFCTrainingTask(SaccadeTask):
                 if after_first_flip is not None:
                     after_first_flip()
 
+        if incorrect:
+            self._schedule_flip_time(trial_data, "Time_ErrorFeedbackOff")
         self._schedule_flip_time(trial_data, "Time_FeedbackOff")
         _, requested = self._present_training_frame()
         return pause_requested or requested
@@ -1938,7 +2003,10 @@ class Orientation2AFCTrainingTask(SaccadeTask):
                     False,
                 )
             ),
-            notice="Trials per Block (N) is locked after the task starts.",
+            notice=(
+                "Trials per Block (N) is locked. Changes to Simulate Gaze (Mouse) "
+                "take effect before the next trial."
+            ),
         )
 
     def _recalibrate_eyelink(self):
@@ -1971,6 +2039,36 @@ class Orientation2AFCTrainingTask(SaccadeTask):
         print(f"[Resume] Task restarting; cue reward {duration_ms} ms.")
         self.arduino.reward(duration_ms)
 
+    def _apply_gaze_mode(self):
+        params = self.task_manager.exp_params
+        simulate = params["Simulate Gaze (Mouse)"]
+        if simulate == self.is_simulating:
+            return
+
+        previous = self.tracker_backend
+        tracker = None
+        try:
+            tracker = self._open_tracker(simulate)
+            gaze_source = tracker.gaze_source
+            renderer = GazeTrackerRenderer(
+                self.win_ctl, gaze_source, self.scale_x, self.scale_y, simulate
+            )
+        except Exception as exc:
+            if tracker is not None:
+                _close_tracker(tracker)
+            params["Simulate Gaze (Mouse)"] = self.is_simulating
+            update_json(self.task_manager.param_file, "parameters", params)
+            print(f"[Tracker] Could not switch modes. Still using {previous.mode}: {exc}")
+            return
+
+        self.tracker_backend = tracker
+        self.shared_data = gaze_source
+        self.gaze_renderer = renderer
+        self.is_simulating = simulate
+        _close_tracker(previous)
+        self._send_tracker_event(f"TRACKER_MODE_START {tracker.mode}")
+        print(f"[Tracker] Now using {tracker.mode}.")
+
     def _resume_from_runtime_pause(self):
         self._present_training_frame()
         pause_action = self._prompt_for_runtime_parameters()
@@ -1980,7 +2078,8 @@ class Orientation2AFCTrainingTask(SaccadeTask):
             )
         else:
             self.update_params()
-            if pause_action == "recalibrate":
+            self._apply_gaze_mode()
+            if pause_action == "recalibrate" and self.tracker_backend.supports_recalibration:
                 self._recalibrate_eyelink()
             else:
                 self._send_tracker_event(
@@ -2092,6 +2191,13 @@ def _create_session_dir(script_dir, session_prefix="Orientation2AFC", subject_id
     return timestamp + candidate[len(base):], candidate
 
 
+def _close_tracker(tracker):
+    try:
+        tracker.close()
+    except Exception:
+        traceback.print_exc()
+
+
 def main(
     tracker_mode="qy",
     *,
@@ -2144,12 +2250,18 @@ def main(
     win_subject = None
     win_control = None
     task = None
+    tracker_segment = 0
 
-    try:
-        tracker_runtime = create_tracker_runtime(
+    def open_tracker(simulate):
+        nonlocal tracker_segment
+        tracker_segment += 1
+        session_id = f"{session_prefix}_{session_timestamp}"
+        if tracker_segment > 1:
+            session_id += f"_tracker_{tracker_segment:02d}"
+        return create_tracker_runtime(
             tracker_mode,
-            is_simulating=bool(IS_SIMULATING),
-            session_id=f"{session_prefix}_{session_timestamp}",
+            is_simulating=simulate,
+            session_id=session_id,
             save_dir=save_dir,
             session_t0=session_t0,
             screen_size=(1920, 1080),
@@ -2157,6 +2269,10 @@ def main(
             gaze_log_queue=gaze_log_queue,
             dropped_samples=dropped_samples,
         )
+
+    try:
+        simulate = task_manager.exp_params["Simulate Gaze (Mouse)"]
+        tracker_runtime = open_tracker(simulate)
         gaze_source = tracker_runtime.gaze_source
 
         win_subject = visual.Window(
@@ -2175,7 +2291,7 @@ def main(
             waitBlanking=False,
             color="black",
             units="pix",
-            title=f"{control_title} Control ({tracker_runtime.mode})",
+            title=f"{control_title} Control",
         )
 
         task = task_class(
@@ -2183,12 +2299,13 @@ def main(
             win_control,
             gaze_source,
             task_manager,
-            IS_SIMULATING,
+            simulate,
             session_t0,
             save_dir,
             session_timestamp,
             tracker_runtime,
         )
+        task._open_tracker = open_tracker
         print(f"[Session] Tracker: {tracker_runtime.mode}")
         print(f"[Session] Logs: {save_dir}")
         task.run_task()
@@ -2204,11 +2321,9 @@ def main(
                 task.close()
             except Exception:
                 traceback.print_exc()
-        if tracker_runtime is not None:
-            try:
-                tracker_runtime.close()
-            except Exception:
-                traceback.print_exc()
+        active_tracker = task.tracker_backend if task is not None else tracker_runtime
+        if active_tracker is not None:
+            _close_tracker(active_tracker)
         if gaze_writer is not None:
             try:
                 gaze_log_queue.put(STOP_TOKEN, timeout=2)

@@ -18,13 +18,15 @@ from FineVision_Notebook import FineVision_Notebook
 from FineVision_Util import ArduinoController
 from GazeTrackerRenderer import GazeTrackerRenderer
 from eyetracker import create_tracker_runtime
+from MovingBarEyeLink import (GAZE_PROTOCOL, session_eyelink_raw_settings,
+                              verify_loaded_calibration)
 from FramePulse import DisplaySync
 from SessionNaming import confirm_session_parameters, subject_filename
 
 
 IS_SIMULATING = 0
-MONITOR_ID_SUBJECT = 1
-MONITOR_ID_CONTROL = 0
+MONITOR_ID_SUBJECT = 0
+MONITOR_ID_CONTROL = 1
 EYE_TRACKER_RATE_HZ = 100
 
 DIRECTIONS = ("Right", "Left", "Down", "Up")
@@ -1010,6 +1012,7 @@ def main(tracker_mode="qy"):
     session_utc = datetime.now(timezone.utc).isoformat()
     metadata = {"session_id": session_timestamp, "session_t0_perf_counter": session_t0,
         "session_t0_utc_approx": session_utc, "parameters": dict(task_manager.exp_params),
+        "gaze_protocol": GAZE_PROTOCOL if str(tracker_mode).lower() == "eyelink" and not IS_SIMULATING else "legacy_qy_or_mouse",
         "photodiode_protocol": DisplaySync.SPEC, "photodiode_size_px": 80,
         "photodiode_inset_px": 10,
         "time_units": "seconds relative to session_t0_perf_counter",
@@ -1035,6 +1038,11 @@ def main(tracker_mode="qy"):
     task = None
 
     try:
+        tracker_options = {}
+        if str(tracker_mode).lower() == "eyelink" and not IS_SIMULATING:
+            tracker_options["eyelink_settings_path"] = session_eyelink_raw_settings(
+                os.path.join(script_dir, "eyelink_setting.json"),
+                os.path.join(save_dir, "eyelink_raw_settings.json"))
         tracker_runtime = create_tracker_runtime(
             tracker_mode,
             is_simulating=bool(IS_SIMULATING),
@@ -1045,7 +1053,10 @@ def main(tracker_mode="qy"):
             qy_sample_rate=EYE_TRACKER_RATE_HZ,
             gaze_log_queue=gaze_log_queue,
             dropped_samples=dropped_samples,
+            **tracker_options,
         )
+        if tracker_options:
+            verify_loaded_calibration(tracker_runtime, save_dir)
         gaze_source = tracker_runtime.gaze_source
         tracker_runtime.send_event(f"SESSION_ZERO PERF_COUNTER {session_t0:.9f} UTC {session_utc}")
         tracker_runtime.send_event(f"CLOCK_SYNC SESSION_TIME {time.perf_counter() - session_t0:.9f}")

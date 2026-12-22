@@ -73,7 +73,7 @@ class ResponseTests(unittest.TestCase):
     """Execute the real response state machine using simulated display time."""
     def run_response(self, kind='stim', sacc_start=100, received=.18, gaze=None,
                      target_deg=(4,0), cycle_s=1/60, electrical=False, target_px=(100,0),
-                     sacc_amplitude=4):
+                     sacc_amplitude=4, sacc_end=None, processing_delay=0, reconstruction_delay=0):
         source = ast.parse((ROOT/'Saccade_Elec_stim_Eyelink_Intan.py').read_text(encoding='utf-8'))
         launch = next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='launch')
         cls = next(n for n in launch.body if isinstance(n,ast.ClassDef))
@@ -90,7 +90,7 @@ class ResponseTests(unittest.TestCase):
             dict(command_pc=clock.t,done=True)) if electrical else None
         obj.wait_job=lambda job:None
         obj.pending_events = []
-        obj.reader = types.SimpleNamespace(tracker_ms=lambda pc:pc*1000)
+        obj.reader = types.SimpleNamespace(tracker_ms=lambda pc:pc*1000, pending_saccades=[])
         obj.stim_frames = 10
         obj.refresh = 60
         obj.fix_x_deg = obj.fix_y_deg = 0
@@ -111,9 +111,16 @@ class ResponseTests(unittest.TestCase):
             if kw.get('callback'):
                 kw['callback'](clock.t)
             if received is not None and clock.t >= received and not injected:
+                if reconstruction_delay and not obj.reader.pending_saccades:
+                    obj.reader.pending_saccades.append(dict(received_pc=clock.t))
+                if clock.t < received + reconstruction_delay:
+                    return gaze(clock.t) if gaze else {"valid":True,"x":0,"y":0}
+                receipt_pc = obj.reader.pending_saccades[0]["received_pc"] if obj.reader.pending_saccades else clock.t
+                obj.reader.pending_saccades.clear()
                 obj.pending_events.append(dict(valid=True,eye=1,start_ms=sacc_start,
-                    end_ms=sacc_start+25,amplitude_deg=sacc_amplitude,end_deg=[4,0],received_pc=clock.t))
+                    end_ms=sacc_start+25 if sacc_end is None else sacc_end,amplitude_deg=sacc_amplitude,end_deg=[4,0],received_pc=receipt_pc))
                 injected = True
+                clock.t += processing_delay
             return gaze(clock.t) if gaze else {'valid':True,'x':0,'y':0}
         obj.frame = frame
         if kind == 'negative_control':
@@ -132,9 +139,38 @@ class ResponseTests(unittest.TestCase):
 
     def test_late_delivery_inside_window(self):
         status,row = self.run_response(sacc_start=450, received=.55)
-        self.assertEqual(status,'nofix_2')
-        self.assertNotIn('saccade',row)
-        self.assertLess(row['response_finished_pc']-row['response_deadline_pc'],1/60+1e-9)
+        self.assertEqual(status,'success')
+        self.assertIn('saccade',row)
+        self.assertGreater(row['saccade']['received_pc'],row['response_deadline_pc'])
+        self.assertLessEqual(row['saccade']['received_pc'],row['event_receipt_deadline_pc'])
+
+    def test_electrical_readout_window_and_timestamp_boundaries(self):
+        # With 1 ms frames: A=1 ms, B=467.666... ms, C=517.666... ms.
+        cases = [
+            (440, 465, .49, 0, 'success'),  # Received after B, before C.
+            (440, 465, .53, 0, 'nofix_2'),  # Received after C.
+            (450, 475, .49, 0, 'nofix_2'),  # Ends after B.
+            (0, 25, .49, 0, 'nofix_2'),     # Starts before A.
+            (440, 465, .51, .02, 'success'),  # Receipt by C, processing finishes after C.
+        ]
+        for start, end, receipt, delay, expected in cases:
+            with self.subTest(start=start, end=end, receipt=receipt, delay=delay):
+                status, row = self.run_response(electrical=True, cycle_s=.001,
+                    sacc_start=start, sacc_end=end, received=receipt, processing_delay=delay)
+                self.assertEqual(status, expected)
+                self.assertAlmostEqual(row['event_receipt_deadline_pc']-row['response_deadline_pc'], .05)
+                if status == 'success':
+                    self.assertEqual(row['response_end_reason'], 'qualified_saccade')
+                    self.assertLessEqual(row['saccade']['received_pc'], row['event_receipt_deadline_pc'])
+                else:
+                    self.assertGreaterEqual(row['response_finished_pc'], row['event_receipt_deadline_pc'])
+
+    def test_raw_reconstruction_after_receipt_deadline(self):
+        status, row = self.run_response(electrical=True, cycle_s=.001,
+            sacc_start=440, sacc_end=465, received=.51, reconstruction_delay=.03)
+        self.assertEqual(status, 'success')
+        self.assertLessEqual(row['saccade']['received_pc'], row['event_receipt_deadline_pc'])
+        self.assertGreater(row['saccade_qualified_pc'], row['event_receipt_deadline_pc'])
 
     def test_negative_control_uses_saccade_start_and_strict_amplitude(self):
         cases = [
@@ -228,7 +264,7 @@ class ResponseTests(unittest.TestCase):
         self.assertLess(row['stimoff_pc']-row['stimon_pc'],.191)
         self.assertAlmostEqual(row['response_deadline_pc'],row['stimoff_pc']+.3)
         self.assertEqual(row['response_end_pc'],row['response_deadline_pc'])
-        self.assertLess(row['response_finished_pc']-row['response_deadline_pc'],.012+1e-9)
+        self.assertLess(row['response_finished_pc']-row['event_receipt_deadline_pc'],.012+1e-9)
 
     def test_electrical_trigger_is_once_and_deadline_uses_dispatch(self):
         status,row=self.run_response(electrical=True,cycle_s=.012,sacc_start=400,received=.45)

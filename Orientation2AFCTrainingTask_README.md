@@ -118,8 +118,15 @@ is retained for the trial after the required repeat.
   response onset as compact dot pairs: the right target is a horizontal pair
   and the upper target is a vertical pair. Their center-to-center spacing is
   set by `Choice Dot Center Distance (deg)`.
-- Stage 4: the cue timing is identical to Stage 2. Both targets appear at
-  response onset as the original single dots at the right and upper locations.
+- Stage 4: the cue timing and choice dot pairs match Stage 3. The last saved
+  single-dot Stage 4 selection is loaded as the updated Stage 4.
+
+For both stages, set `Target Point Radius (deg)` and `Choice Dot Center Distance (deg)`
+under Choice Targets. The Dot-pair Cue group controls the cue separately. Each choice
+position is the midpoint of the corresponding dot pair and its circular window.
+Updated Stage 4 logs record `Choice_Target_Style=Paired_Dots` and
+`Choice_Target_Protocol=stage4_paired_dots_v1`. Earlier Stage 4 single-dot trials
+retain their original meaning in historical logs.
 
 In Stages 3 and 4, the correct and wrong target opacity values are selected
 manually with `Correct Target Opacity (0-1)` and
@@ -134,16 +141,23 @@ and reward is delivered. Leaving a target window before its threshold resets
 that target's timer. Fixation breaks during the pre-cue or cue interval
 terminate the trial without opening the choice period.
 
-When `Show Post-Trial Teaching Feedback` is checked, every Stage 3 or Stage 4
-trial with a completed choice transitions immediately into a fixed 2-second
-display of that trial's cue and the target selected by the animal. After a
-correct choice, yellow rectangular frames mark the cue and selected target and
-a yellow line connects their nearest edges. After an incorrect choice, only
-the cue and incorrectly selected target are shown, without yellow frames or a
-line. Trials without a completed choice do not show this feedback. The feedback
-duration is fixed and is intentionally not exposed as a parameter. On correct
-trials, the first post-trial feedback frame is flipped to the subject display
-before the success marker, water command, and reward sound are triggered.
+After an incorrect choice, a 6-degree red cross appears at screen center for
+500 ms. The cue and the correct choice are shown with yellow frames and a
+connecting line on the same flip. The cue, correct target and yellow markings
+are drawn over the red cross. With `Show Post-Trial Teaching Feedback` enabled,
+the yellow guidance remains for the full 2-second feedback period. With it
+disabled, the cross and yellow guidance still appear together for 500 ms.
+On correct choices, the optional 2-second yellow feedback and reward timing
+follow the existing sequence. Trials without a committed choice have no cross.
+
+The startup and `N` menus both offer `Simulate Gaze (Mouse)`. Confirming in the
+pause menu switches before the next trial, using the mouse in the control
+window when enabled and the launcher's real eye tracker when disabled.
+If opening the new input fails, the task keeps the previous input and restores
+the checkbox. EyeLink recordings after a switch have distinct EDF segment
+names in the same session folder. Trial logs record `Tracker_Mode` and red-cross
+flip times in `Time_ErrorFeedbackOn` and `Time_ErrorFeedbackOff`.
+These log fields are part of schema 2.
 
 ## Starting the task
 

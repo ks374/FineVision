@@ -54,10 +54,13 @@ def event_time_ms(event, edge):
     return event.get(edge + "_pc", -1) * 1000
 
 
-def qualifies(event, onset_ms, deadline_ms, threshold=.75):
+def qualifies(event, onset_ms, deadline_ms, threshold=.75, end_by_deadline=True):
+    start_ms = event_time_ms(event, "start")
+    end_ms = event_time_ms(event, "end")
     return (event.get("valid", False) and event.get("eye") == 1
-            and onset_ms <= event_time_ms(event, "start") <= deadline_ms
-            and event_time_ms(event, "start") <= event_time_ms(event, "end") <= deadline_ms
+            and onset_ms <= start_ms <= deadline_ms
+            and start_ms <= end_ms
+            and (not end_by_deadline or end_ms <= deadline_ms)
             and event["amplitude_deg"] > threshold)
 
 

@@ -157,3 +157,17 @@ Intan 眼跳任务的 control 和 precontrol 不再要求 ENDSACC、眼跳幅度
 目标与 fixation 重叠时，目标出现后已在窗口内也可以开始保持计时，不累计目标出现前的保持时间。
 进入后未保持完成或中途离开仍按原 break_2 规则处理，未进入为 nofix_2；电刺激试次仍要求合格眼跳。
 眼跳原始日志与链路完整性检查保留。试次增加 response_success_criterion 字段区分判定标准。
+
+## 2026-11-12 电刺激眼跳事件接收窗口
+
+电刺激（含绿色模拟）增加固定 50 ms ENDSACC 接收窗口。A 为真实刺激命令发出时间（模拟为 STIMON），B 为原响应截止，C=B+50 ms。眼跳起止时间必须在 A—B 内，接收时间必须在 A—C 内。C 前已收到的事件允许完成 RAW 重建和资格判定，即使该处理跨过 C；C 后收到的事件不参与成功判定。窗口内首次合格事件仍可提前结束响应。Control/precontrol 的实时 gaze 保持判定、负对照窗口沿用原规则。
+
+日志 schema 升为 6：response_deadline_pc 保存 B，event_receipt_deadline_pc 保存 C，event_readout_ms 保存额外等待时长，saccade_qualified_pc 保存实际选中事件的处理时间。晚到事件获接受时 response_end_reason 为 qualified_saccade，response_end_pc 最晚为 B；response_finished_pc 保存实际退出时间。新 response_timing_policy 区分这次变更，历史日志不回写。
+
+### 2026-11-27 失败反馈与电刺激奖励
+
+- Intan 基础任务、repeat 和 repeat_vortex 共用这套反馈。在线识别到 `break_1`、`break_2`、`nofix` 或 `nofix_2` 后，下一次屏幕翻转显示宽 6° 的红叉，以屏幕中心为准。红叉从显示翻转起持续 500 ms，到期后在下一次翻转清除。已有 break timeout 可与红叉重叠。
+- 电刺激试次在原有事件窗口内没有合格眼跳时仍记 `nofix_2`。开启 `Reward electrical nofix_2` 时按 `Reward Length (s)` 的 70% 发给水指令，奖励等待仍为 300 ms，从原试次收尾翻转计算。该类试次同时显示红叉。所有 `success` 仍发全额给水指令。
+- 新会话使用日志 schema 7。试次日志记录 `reward_fraction`、`reward_duration_ms` 和红叉的翻转时刻，帧日志增加 `error_feedback`，事件日志记录 `ERROR_FEEDBACK_ON` 和 `ERROR_FEEDBACK_OFF`。Intan 记录保护覆盖给水指令时长和反馈结束。
+
+2026-11-30 起，电刺激 `nofix_2` 直接进入黑屏，启用部分奖励时仍给 70% 水。视觉对照 `nofix_2` 仍显示红叉。新会话的 `error_feedback.excluded_by_kind` 记录这项例外。

@@ -33,7 +33,9 @@ compensation is disabled when the bar itself is used as the fixation point.
   appears at choice onset.
 - Stage 3: bar cue plus two bar choice targets. The right target is a horizontal
   bar and the upper target is a vertical bar.
-- Stage 4: bar cue plus the two original single-dot choice targets.
+- Stage 4: bar cue plus two paired-dot choice targets. The Right target is a
+  horizontal pair and the Up target is a vertical pair. The configured target
+  coordinates are the midpoint of each pair.
 
 The cue bar uses `Cue Bar Length (deg)` and `Cue Bar Width (deg)`. The Stage 3
 choice bars use the independent `Choice Bar Length (deg)` and
@@ -41,16 +43,35 @@ choice bars use the independent `Choice Bar Length (deg)` and
 choice bar must fit inside its target window. Cue and choice brightness still
 use the calibrated level parameters from the dot-pair task.
 
+For Stage 4, set dot radius with `Target Point Radius (deg)` and spacing with
+`Choice Dot Center Distance (deg)` under Choice Targets. The spacing defaults to
+1.0 degrees and is measured center to center. It must exceed twice the dot radius,
+and half the spacing plus one dot radius must fit inside `Target Window Radius (deg)`.
+Choice brightness uses `Choice Target Brightness Level (0-182)`. The bar cue has
+its own size and brightness settings. Each pair uses one circular choice window
+centered at its midpoint. Teaching feedback replays the same paired-dot target.
+
+New Stage 4 logs use `Choice_Target_Protocol=stage4_paired_dots_v1` and
+`Choice_Target_Style=Paired_Dots` and record the dot center distance in
+`Choice_Dot_Center_Distance_deg`. Historical Stage 4 logs retain their
+`Single_Dot` meaning.
+
 `Give Feedback First` displays the yellow cue frame and connection to the
 correct choice during the choice interval, without a yellow frame around the
 choice target. `First Feedback Opacity (0-1)` controls that pre-choice yellow
 guidance. `Keep Cue Visible During Choice` behaves exactly as in the dot-pair
-task. The fixed 2-second post-trial display replays the animal's selected bar or
-dot with the cue. A correct selection receives yellow cue/choice frames and a
-connection; an incorrect selection is shown with the cue and selected target
-only, without yellow markings. On correct trials, the first post-trial frame is
+task. A wrong choice displays a centered red cross, 6 degrees wide, for
+500 ms. The correct bar or dot target and its yellow feedback frame appear
+on the same flip. The cue, correct target and yellow markings are drawn
+over the cross. Enabling post-trial teaching feedback extends the yellow
+guidance to 2 seconds. On correct trials, the first post-trial frame is
 flipped to the subject display before the success marker, water command, and
 reward sound are triggered.
+
+The startup and `N` menus offer `Simulate Gaze (Mouse)`. Confirming a change
+switches before the next trial. Each trial logs its active tracker mode and
+red-cross flip times in schema 2. EyeLink recordings resumed after a switch
+use separate EDF segments in the same session folder.
 
 The Bar task also shares the adaptive pre-choice reminder parameters. After
 `Reminder After Consecutive Errors (X)` incorrect choices, the next trial shows

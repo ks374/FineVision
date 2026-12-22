@@ -29,7 +29,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_SETTINGS_PATH = SCRIPT_DIR / "eyelink_setting.json"
 DEFAULT_TASK_PARAMS_PATH = SCRIPT_DIR / "params_SaccadeMultiStimTask.json"
 DEFAULT_BRIGHTNESS_CALIBRATION_PATH = SCRIPT_DIR / "stim_calibration_0_20.json"
-DEFAULT_SCREEN = 1
+DEFAULT_SCREEN = 0
 DEFAULT_SCREEN_SIZE = (1920, 1080)
 DEFAULT_CALIBRATION_TYPE = "HV5"
 BACKGROUND_GRAY_LEVEL = 5
@@ -508,7 +508,16 @@ def _find_official_graphics_helper():
 
 
 def _load_official_graphics_class():
-    helper_path = _find_official_graphics_helper()
+    try:
+        helper_path = _find_official_graphics_helper()
+    except RuntimeError:
+        package_name = "EyeLinkCoreGraphicsPsychoPy"
+        if importlib.util.find_spec(package_name) is None:
+            raise
+        from EyeLinkCoreGraphicsPsychoPy import EyeLinkCoreGraphicsPsychoPy
+
+        class_module = sys.modules[EyeLinkCoreGraphicsPsychoPy.__module__]
+        return EyeLinkCoreGraphicsPsychoPy, Path(class_module.__file__)
     module_name = "_finevision_official_eyelink_psychopy_graphics"
     spec = importlib.util.spec_from_file_location(module_name, helper_path)
     if spec is None or spec.loader is None:

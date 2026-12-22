@@ -5,7 +5,7 @@ STAGE_OPTIONS = [
     "Stage 1 - single target",
     "Stage 2 - dot pair plus single target",
     "Stage 3 - dot pair plus two paired-dot targets",
-    "Stage 4 - dot pair plus two single-dot targets",
+    "Stage 4 - dot pair plus two paired-dot targets",
 ]
 
 
@@ -53,7 +53,7 @@ def dot_pair_positions(
 
 
 def choice_target_arrangement(target_name):
-    """Map each report location to the paired-dot marker used in Stage 3."""
+    """Map each report location to its paired-dot orientation."""
     if target_name == "Right":
         return "Horizontal"
     if target_name == "Up":

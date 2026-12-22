@@ -76,7 +76,7 @@ def run_in_session_calibration(
     monitor_height_cm,
     fixation_point_radius_deg,
     arduino,
-    subject_screen_index=1,
+    subject_screen_index=0,
     blank_callback=None,
     options=None,
 ):

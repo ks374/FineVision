@@ -6,8 +6,8 @@
         "Maximum Fixation Display (s)": 5.0,
         "Reward Duration (ms)": 700,
         "Black Screen Duration (s)": 5.0,
-        "Subject Screen Index": 1,
-        "Control Screen Index": 0,
+        "Subject Screen Index": 0,
+        "Control Screen Index": 1,
         "Full Screen": false
     }
 }

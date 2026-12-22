@@ -154,3 +154,19 @@ Automated checks (fake windows/gaze, no hardware activation):
 ```powershell
 D:\Software\Psychopy\python.exe -m pytest tests/test_movingbar_sync.py tests/test_fixation_sync.py -q
 ```
+
+## EyeLink RAW calibration alignment (2026-11-20)
+
+Gaze protocol: `movingbar_raw_right_affine_v1`. Real EyeLink sessions now force
+RAW right-eye pupil coordinates with the same affine calibration selection as
+`Saccade_Elec_stim_Eyelink_Intan.py`. The session saves
+`eyelink_raw_settings.json`, `eyelink_raw_calibration_snapshot.json`, and
+`eyelink_loaded_calibration.json`; startup rejects mismatched loaded coefficients.
+The global settings and calibration files remain untouched. QY and mouse keep
+their existing paths. Both tasks already share EyeLinkBackend and
+GazeTrackerRenderer (right-eye validity, full affine mapping, no EyeLink smoothing).
+Moving bar retains its fixation acquisition/hold and break criteria; it does
+not use the stimulation task's post-stimulation ENDSACC success criteria.
+
+Offline checks on 2026-11-20: 17 passed (moving-bar simulated task regression
+and RAW settings/snapshot validation). No hardware task was run.

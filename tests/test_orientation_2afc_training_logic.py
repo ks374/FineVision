@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from Orientation2AFCTrainingLogic import (
     choice_accuracy_counts,
@@ -24,6 +24,29 @@ from SaccadeTask import MONITOR_ID_SUBJECT
 
 
 class OrientationTrainingLogicTests(unittest.TestCase):
+    def test_stage_4_draws_two_dots_for_each_choice(self):
+        from unittest.mock import Mock
+
+        task = Orientation2AFCTrainingTask.__new__(Orientation2AFCTrainingTask)
+        task.stage = 4
+        task.correct_target_opacity = 1.0
+        task.scale_x = task.scale_y = 0.5
+        task.choice_dot_distance_x_px = 20.0
+        task.choice_dot_distance_y_px = 30.0
+        task.target_positions_px = {"Right": (-100.0, 0.0), "Up": (0.0, 100.0)}
+        task.target_pair_sub = {name: [Mock(), Mock()] for name in ("Right", "Up")}
+        task.target_pair_ctl = {name: [Mock(), Mock()] for name in ("Right", "Up")}
+        task.target_window_ctl = {name: Mock() for name in ("Right", "Up")}
+
+        for name in ("Right", "Up"):
+            task._draw_choice_target(name, "Right", wrong_opacity=1.0)
+            for dot in task.target_pair_sub[name] + task.target_pair_ctl[name]:
+                dot.draw.assert_called_once_with()
+        self.assertEqual([dot.pos for dot in task.target_pair_sub["Right"]],
+                         [(-110.0, 0.0), (-90.0, 0.0)])
+        self.assertEqual([dot.pos for dot in task.target_pair_sub["Up"]],
+                         [(0.0, 85.0), (0.0, 115.0)])
+
     def test_stage_and_orientation_mapping(self):
         self.assertEqual(
             stage_number("Stage 3 - dot pair plus two paired-dot targets"),
@@ -685,6 +708,51 @@ class OrientationTrainingLogicTests(unittest.TestCase):
             {"Trials per Block (N)"},
         )
 
+    def test_runtime_confirmation_switches_to_mouse_before_resume(self):
+        task = Orientation2AFCTrainingTask.__new__(Orientation2AFCTrainingTask)
+        old_tracker = Mock(mode="eyelink")
+        mouse_tracker = Mock(mode="mouse")
+        task.tracker_backend = old_tracker
+        task.is_simulating = False
+        task.win_ctl = Mock()
+        task.scale_x = task.scale_y = 0.5
+        task.task_manager = SimpleNamespace(exp_params={"Simulate Gaze (Mouse)": True})
+        task._open_tracker = Mock(return_value=mouse_tracker)
+        task._present_training_frame = Mock()
+        task._prompt_for_runtime_parameters = Mock(return_value="confirm")
+        task.update_params = Mock()
+        task._deliver_resume_reward = Mock(
+            side_effect=lambda _: self.assertIs(task.tracker_backend, mouse_tracker)
+        )
+
+        with patch("Orientation2AFCTrainingTask.GazeTrackerRenderer") as renderer, \
+             patch("Orientation2AFCTrainingTask.event.clearEvents"):
+            task._resume_from_runtime_pause()
+
+        task._open_tracker.assert_called_once_with(True)
+        old_tracker.close.assert_called_once_with()
+        self.assertIs(task.gaze_renderer, renderer.return_value)
+        self.assertIs(task.shared_data, mouse_tracker.gaze_source)
+        self.assertTrue(task.is_simulating)
+        mouse_tracker.send_event.assert_any_call("TRACKER_MODE_START mouse")
+
+    def test_failed_switch_to_real_tracker_keeps_mouse_and_restores_parameter(self):
+        task = Orientation2AFCTrainingTask.__new__(Orientation2AFCTrainingTask)
+        mouse_tracker = Mock(mode="mouse")
+        params = {"Simulate Gaze (Mouse)": False}
+        task.tracker_backend = mouse_tracker
+        task.is_simulating = True
+        task.task_manager = SimpleNamespace(exp_params=params, param_file="params.json")
+        task._open_tracker = Mock(side_effect=RuntimeError("offline"))
+
+        with patch("Orientation2AFCTrainingTask.update_json") as save:
+            task._apply_gaze_mode()
+
+        self.assertIs(task.tracker_backend, mouse_tracker)
+        self.assertTrue(params["Simulate Gaze (Mouse)"])
+        mouse_tracker.close.assert_not_called()
+        save.assert_called_once_with("params.json", "parameters", params)
+
     def test_cancel_runtime_menu_resumes_with_standard_reward(self):
         task = Orientation2AFCTrainingTask.__new__(
             Orientation2AFCTrainingTask
@@ -981,7 +1049,7 @@ class OrientationTrainingLogicTests(unittest.TestCase):
         self.assertTrue(trial_data["Counts_Toward_Block"])
         self.assertTrue(trial_data["Block_End"])
 
-    def test_incorrect_choice_feedback_replays_wrong_choice_without_yellow(self):
+    def test_incorrect_choice_feedback_shows_cross_with_correct_mapping(self):
         task = Orientation2AFCTrainingTask.__new__(
             Orientation2AFCTrainingTask
         )
@@ -1009,6 +1077,8 @@ class OrientationTrainingLogicTests(unittest.TestCase):
             "Time_StimOff": 1.0,
             "Time_ChoiceOn": 1.0,
             "Time_ChoiceOff": None,
+            "Time_ErrorFeedbackOn": None,
+            "Time_ErrorFeedbackOff": None,
             "Time_FeedbackOn": None,
             "Time_FeedbackOff": None,
             "Orientation": "Horizontal",
@@ -1019,6 +1089,7 @@ class OrientationTrainingLogicTests(unittest.TestCase):
             "Teaching_Feedback_Shown": False,
         }
 
+        original_trial = trial_data.copy()
         task._run_teaching_feedback(trial_data)
 
         choice_frames = [
@@ -1026,10 +1097,43 @@ class OrientationTrainingLogicTests(unittest.TestCase):
         ]
         self.assertEqual(len(choice_frames), 4)
         self.assertTrue(trial_data["Teaching_Feedback_Shown"])
-        self.assertEqual(choice_frames[0]["target_only"], "Up")
+        self.assertEqual(choice_frames[0]["target_only"], "Right")
         self.assertEqual(choice_frames[0]["correct_target"], "Right")
-        self.assertFalse(choice_frames[0]["teaching_feedback"])
+        self.assertTrue(all(frame["teaching_feedback"] for frame in choice_frames))
+        self.assertEqual([frame["error_feedback"] for frame in choice_frames],
+                         [True, False, False, False])
+        self.assertEqual(trial_data["Time_ErrorFeedbackOn"], trial_data["Time_FeedbackOn"])
+        self.assertEqual(trial_data["Time_ErrorFeedbackOff"], 0.5)
         self.assertTrue(choice_frames[0]["cue_visible"])
+
+        task.show_teaching_feedback = False
+        presented_frames.clear()
+        clock[0] = 0.0
+        task._run_teaching_feedback(original_trial)
+        self.assertTrue(presented_frames[0]["error_feedback"])
+        self.assertTrue(presented_frames[0]["teaching_feedback"])
+        self.assertEqual(presented_frames[0]["target_only"], "Right")
+        self.assertEqual(presented_frames[1], {})
+        self.assertEqual(original_trial["Time_ErrorFeedbackOff"], 0.5)
+
+    def test_error_cross_is_drawn_behind_the_cue_target_and_yellow_frames(self):
+        task = Orientation2AFCTrainingTask.__new__(Orientation2AFCTrainingTask)
+        layers = Mock()
+        task.gaze_renderer = Mock()
+        task.error_markers = [layers.cross]
+        task._draw_cue = layers.cue
+        task._draw_choice_target = layers.target
+        task._draw_teaching_feedback_frames = layers.yellow
+        task.win_sub = layers.subject
+        task.win_ctl = layers.control
+        task._poll_training_commands = Mock(return_value=False)
+        task._present_training_frame(
+            cue_visible=True, targets_visible=True, target_only="Right",
+            teaching_feedback=True, error_feedback=True,
+        )
+        self.assertEqual([call[0] for call in layers.mock_calls], [
+            "cross.draw", "cue", "target", "yellow", "subject.flip", "control.flip",
+        ])
 
     def test_feedback_line_connects_nearest_frame_edges(self):
         start, end = (

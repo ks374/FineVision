@@ -342,8 +342,8 @@ if __name__ == '__main__':
     )
     shared_data = tracker_runtime.gaze_source
     
-    MONITOR_ID_SUBJECT = 1 
-    MONITOR_ID_CONTROL = 0 
+    MONITOR_ID_SUBJECT = 0
+    MONITOR_ID_CONTROL = 1
 
     timestamp = datetime.now().strftime("%Y%m%d")
 

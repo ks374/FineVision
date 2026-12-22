@@ -10,15 +10,15 @@
   },
   "default_right_cal": {
     "model": "affine_2d",
-    "ox": 1268.7823012526678,
-    "oy": -1481.1651421732718,
-    "gx": 0.22761532111257327,
-    "gy": -1.598174520638892,
-    "gxy": -0.04228711602353745,
-    "gyx": 0.0014542239397414836
+    "ox": 1258.732847746437,
+    "oy": -1350.4817747432605,
+    "gx": 0.21740500495990536,
+    "gy": -0.33764756433425563,
+    "gxy": -0.010314327209948765,
+    "gyx": -0.0004376338333048624
   },
   "calibration_metadata": {
-    "session_id": "Validation_Monkey_H18_20261106_105235_850238",
+    "session_id": "Validation_Monkey_H18_20261221_111202_673780",
     "source": "validation_refit",
     "independently_validated": false,
     "sample_source": "raw",
@@ -36,8 +36,8 @@
       "Viewing Distance (cm)": 60.0,
       "Subject Monitor Width (cm)": 54.0,
       "Subject Monitor Height (cm)": 30.0,
-      "Subject Screen Index": 1,
-      "Control Screen Index": 0,
+      "Subject Screen Index": 0,
+      "Control Screen Index": 1,
       "Full Screen": false,
       "Screen Width (px)": 1920,
       "Screen Height (px)": 1080,

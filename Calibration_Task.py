@@ -23,8 +23,8 @@ from CalibrationValidation import write_json, save_mapping, show_validation, req
 from CalibrationPoints import DEFAULT_POINTS, normalize_points, edit_points
 
 
-MONITOR_ID_SUBJECT = 1
-MONITOR_ID_CONTROL = 0
+MONITOR_ID_SUBJECT = 0
+MONITOR_ID_CONTROL = 1
 SCREEN_SIZE = (1920, 1080)
 
 

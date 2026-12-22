@@ -64,7 +64,7 @@ class Arduino:
         if_connect = False
         ports = list_ports.comports()
         for port in ports:
-            if port.manufacturer is not None and "Arduino" in port.manufacturer:
+            if port.device.upper() == "COM4":
                 self.serial_conn = serial.Serial(port.device, baudrate, timeout=1)
                 time.sleep(2)  # 给Arduino时间进行初始化
                 print("Connect Arduino Success!")
@@ -301,7 +301,7 @@ def initialize_experiment():
 
 
     ## 屏幕信息与触屏信息的获取
-    win = visual.Window([1920, 1080], color="black", fullscr=True, units='pix', screen=1)
+    win = visual.Window([1920, 1080], color="black", fullscr=True, units='pix', screen=0)
     screenXpixels, screenYpixels = win.size
 
     # 初始化Arduino

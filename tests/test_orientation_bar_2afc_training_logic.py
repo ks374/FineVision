@@ -31,7 +31,7 @@ class OrientationBarTrainingTests(unittest.TestCase):
         self.assertIn("Cue Bar Length (deg)", BAR_DEFAULT_PARAMS)
         self.assertIn("Choice Bar Width (deg)", BAR_DEFAULT_PARAMS)
         self.assertNotIn("Cue Dot Radius (deg)", BAR_DEFAULT_PARAMS)
-        self.assertNotIn("Choice Dot Center Distance (deg)", BAR_DEFAULT_PARAMS)
+        self.assertIn("Choice Dot Center Distance (deg)", BAR_DEFAULT_PARAMS)
 
         assigned = {
             field
@@ -168,15 +168,65 @@ class OrientationBarTrainingTests(unittest.TestCase):
         self.assertEqual(subject_bar.draw_count, 1)
         self.assertEqual(task.target_window_ctl["Right"].draw_count, 1)
 
+    def test_stage_4_draws_horizontal_and_vertical_dot_pairs(self):
+        params = {**BAR_DEFAULT_PARAMS, "Training Stage": BAR_STAGE_OPTIONS[3]}
+        params["Choice Dot Center Distance (deg)"] = 1.5
+        task = OrientationBar2AFCTrainingTask.__new__(OrientationBar2AFCTrainingTask)
+        task.task_manager = SimpleNamespace(exp_params=params)
+        task.win_sub = SimpleNamespace(size=(1920, 1080), color=None)
+        task.win_ctl = SimpleNamespace(size=(800, 450), color=None)
+        task._build_visuals = lambda: None
+        task.update_params()
+        task.scale_x = 0.5
+        task.scale_y = 0.5
+        task.target_pair_sub = {}
+        task.target_pair_ctl = {}
+        task.target_window_ctl = {}
+
+        for name in ("Right", "Up"):
+            task.target_pair_sub[name] = [FakeStimulus(), FakeStimulus()]
+            task.target_pair_ctl[name] = [FakeStimulus(), FakeStimulus()]
+            task.target_window_ctl[name] = FakeStimulus()
+            task._draw_choice_target(name, "Right", wrong_opacity=0.1)
+
+            center_x, center_y = task.target_positions_px[name]
+            first, second = task.target_pair_sub[name]
+            self.assertEqual([first.draw_count, second.draw_count], [1, 1])
+            self.assertAlmostEqual((first.pos[0] + second.pos[0]) / 2, center_x)
+            self.assertAlmostEqual((first.pos[1] + second.pos[1]) / 2, center_y)
+            width, height = task._feedback_target_size_px(name)
+            if name == "Right":
+                self.assertAlmostEqual(second.pos[0] - first.pos[0], task.choice_dot_distance_x_px)
+                self.assertEqual(first.pos[1], second.pos[1])
+                self.assertGreater(width, height)
+            else:
+                self.assertAlmostEqual(second.pos[1] - first.pos[1], task.choice_dot_distance_y_px)
+                self.assertEqual(first.pos[0], second.pos[0])
+                self.assertGreater(height, width)
+
+        task._last_orientation_source = "Random"
+        row = task._new_trial_data(1, "Horizontal", 0.5)
+        self.assertEqual(set(row), set(BAR_TRIAL_LOG_FIELDS))
+        self.assertEqual(row["Choice_Target_Style"], "Paired_Dots")
+        self.assertEqual(row["Choice_Target_Protocol"], "stage4_paired_dots_v1")
+        self.assertEqual(row["Choice_Dot_Center_Distance_deg"], 1.5)
+
+    def test_stage_4_dot_spacing_requires_separate_dots_inside_window(self):
+        params = {**BAR_DEFAULT_PARAMS, "Training Stage": BAR_STAGE_OPTIONS[3]}
+        params["Choice Dot Center Distance (deg)"] = 2 * params["Target Point Radius (deg)"]
+        with self.assertRaisesRegex(ValueError, "greater than twice"):
+            validate_bar_params(params)
+        params["Choice Dot Center Distance (deg)"] = 4.0
+        with self.assertRaisesRegex(ValueError, "Stage 4 paired-dot choice must fit"):
+            validate_bar_params(params)
+
     def test_bar_logs_replace_dot_geometry_fields(self):
         self.assertIn("Cue_Bar_Length_deg", BAR_TRIAL_LOG_FIELDS)
         self.assertIn("Cue_Bar_Width_deg", BAR_TRIAL_LOG_FIELDS)
         self.assertIn("Choice_Bar_Length_deg", BAR_TRIAL_LOG_FIELDS)
         self.assertNotIn("Cue_Dot_Radius_deg", BAR_TRIAL_LOG_FIELDS)
-        self.assertNotIn(
-            "Choice_Dot_Center_Distance_deg",
-            BAR_TRIAL_LOG_FIELDS,
-        )
+        self.assertIn("Choice_Dot_Center_Distance_deg", BAR_TRIAL_LOG_FIELDS)
+        self.assertIn("Choice_Target_Protocol", BAR_TRIAL_LOG_FIELDS)
 
         task = OrientationBar2AFCTrainingTask.__new__(
             OrientationBar2AFCTrainingTask

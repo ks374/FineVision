@@ -5,7 +5,8 @@ from multiprocessing import freeze_support
 
 from psychopy import visual
 
-from Orientation2AFCTrainingLogic import choice_target_arrangement
+from Json_manager import read_json
+from Orientation2AFCTrainingLogic import choice_target_arrangement, stage_number
 from Orientation2AFCTrainingTask import (
     DEFAULT_PARAMS as DOT_DEFAULT_PARAMS,
     TRIAL_LOG_FIELDS,
@@ -15,11 +16,14 @@ from Orientation2AFCTrainingTask import (
 )
 
 
+LEGACY_BAR_STAGE_4 = "Stage 4 - bar cue plus two single-dot targets"
+
+
 BAR_STAGE_OPTIONS = [
     "Stage 1 - single target",
     "Stage 2 - bar cue plus single target",
     "Stage 3 - bar cue plus two bar targets",
-    "Stage 4 - bar cue plus two single-dot targets",
+    "Stage 4 - bar cue plus two paired-dot targets",
 ]
 
 
@@ -29,7 +33,6 @@ for obsolete_field in (
     "Cue Dot Radius (deg)",
     "Cue Dot Center Distance (deg)",
     "Cue Dot Opacity (0-1)",
-    "Choice Dot Center Distance (deg)",
 ):
     BAR_DEFAULT_PARAMS.pop(obsolete_field)
 BAR_DEFAULT_PARAMS.update(
@@ -47,6 +50,7 @@ BAR_PARAMETER_GROUPS = {
     "Session / Training": [
         "Subject ID",
         "Training Stage",
+        "Simulate Gaze (Mouse)",
         "Random Seed",
         "Trials per Block (N)",
         "Show Post-Trial Teaching Feedback",
@@ -90,6 +94,7 @@ BAR_PARAMETER_GROUPS = {
         "Target Point Radius (deg)",
         "Choice Bar Length (deg)",
         "Choice Bar Width (deg)",
+        "Choice Dot Center Distance (deg)",
         "Target Window Radius (deg)",
         "Choice Target Brightness Level (0-182)",
         "Correct Target Opacity (0-1)",
@@ -115,7 +120,6 @@ _DOT_SHAPE_LOG_FIELDS = {
     "Cue_Dot_Center_Distance_deg",
     "Cue_Dot_Arrangement",
     "Cue_Dot_Opacity",
-    "Choice_Dot_Center_Distance_deg",
 }
 
 
@@ -137,6 +141,7 @@ def _replace_dot_shape_fields(fields):
                 (
                     "Choice_Bar_Length_deg",
                     "Choice_Bar_Width_deg",
+                    "Choice_Dot_Center_Distance_deg",
                 )
             )
         elif field not in _DOT_SHAPE_LOG_FIELDS:
@@ -170,16 +175,41 @@ def validate_bar_params(params):
         raise ValueError("Choice Bar Length (deg) must exceed its width.")
 
     half_diagonal = math.hypot(choice_length / 2.0, choice_width / 2.0)
-    if half_diagonal > float(params["Target Window Radius (deg)"]):
+    stage = stage_number(params["Training Stage"])
+    if stage != 4 and half_diagonal > float(params["Target Window Radius (deg)"]):
         raise ValueError(
             "The Stage 3 choice bar must fit inside its target window."
         )
+
+
+    if stage == 4:
+        distance = float(params["Choice Dot Center Distance (deg)"])
+        radius = float(params["Target Point Radius (deg)"])
+        window_radius = float(params["Target Window Radius (deg)"])
+        if not math.isfinite(distance) or distance <= 2.0 * radius:
+            raise ValueError(
+                "Choice Dot Center Distance (deg) must be finite and greater "
+                "than twice Target Point Radius (deg)."
+            )
+        if distance / 2.0 + radius > window_radius:
+            raise ValueError(
+                "The Stage 4 paired-dot choice must fit inside its target window."
+            )
+
+
+def _migrate_legacy_stage_4(task_manager):
+    saved = read_json(task_manager.param_file).get("parameters", {})
+    if saved.get("Training Stage") == LEGACY_BAR_STAGE_4:
+        stages = BAR_STAGE_OPTIONS.copy()
+        stages.insert(0, stages.pop(3))
+        task_manager.exp_params["Training Stage"] = stages
 
 
 class OrientationBar2AFCTrainingTask(Orientation2AFCTrainingTask):
     """Use oriented bars while preserving the shared 2AFC trial logic."""
 
     stage_options = BAR_STAGE_OPTIONS
+    paired_dot_choice_stages = (4,)
     task_display_name = "Orientation Bar 2AFC Training Task"
     mapping_description = "Horizontal bar -> Right; Vertical bar -> Up"
 
@@ -209,10 +239,9 @@ class OrientationBar2AFCTrainingTask(Orientation2AFCTrainingTask):
         self.cue_dot_opacity = self.cue_bar_opacity
 
     def _load_choice_shape_params(self, params):
-        self.target_point_radius_deg = float(params["Target Point Radius (deg)"])
+        super()._load_choice_shape_params(params)
         self.choice_bar_length_deg = float(params["Choice Bar Length (deg)"])
         self.choice_bar_width_deg = float(params["Choice Bar Width (deg)"])
-        self.choice_dot_distance_deg = self.choice_bar_length_deg
 
     def _update_shape_pixels(self):
         super()._update_shape_pixels()
@@ -375,11 +404,15 @@ class OrientationBar2AFCTrainingTask(Orientation2AFCTrainingTask):
                 "Cue_Bar_Opacity": self.cue_bar_opacity,
                 "Choice_Bar_Length_deg": self.choice_bar_length_deg,
                 "Choice_Bar_Width_deg": self.choice_bar_width_deg,
-                "Choice_Target_Style": (
-                    "Bars" if self.stage == 3 else "Single_Dot"
+                "Choice_Dot_Center_Distance_deg": (
+                    self.choice_dot_distance_deg
+                    if self.stage in self.paired_dot_choice_stages
+                    else ""
                 ),
             }
         )
+        if self.stage == 3:
+            trial_data["Choice_Target_Style"] = "Bars"
         return trial_data
 
 
@@ -391,7 +424,7 @@ def main(tracker_mode="qy"):
         default_params=BAR_DEFAULT_PARAMS,
         parameter_groups=BAR_PARAMETER_GROUPS,
         parameter_validator=validate_bar_params,
-        saved_params_migrator=None,
+        saved_params_migrator=_migrate_legacy_stage_4,
         session_prefix="OrientationBar2AFC",
         control_title="Orientation Bar 2AFC",
         task_label="Orientation Bar 2AFC training",

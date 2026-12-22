@@ -96,7 +96,7 @@ def main():
     # inset 10 px from the right and bottom edges.
     # Create it before enabling stimulation, so a missing subject screen fails closed.
     from psychopy import visual
-    subject = visual.Window(screen=1, size=[1920, 1080], fullscr=True,
+    subject = visual.Window(screen=0, size=[1920, 1080], fullscr=True,
                             waitBlanking=True, color="black", units="pix", allowGUI=False)
     pd_square = visual.Rect(subject, width=160, height=160, units="pix",
                             pos=(subject.size[0] / 2 - 90, -subject.size[1] / 2 + 90),
